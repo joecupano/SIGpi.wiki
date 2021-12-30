@@ -38,9 +38,9 @@ We make best effort to include the most recent releases of popular packages and 
 Perhaps you forgot to add an application during your initial run of SIGpi_installer or there is a new software release available of SDRangel. SIGpi includes its own package management tool for software it supports using similar syntax distro package managers like APT (install, remove, purge, update, upgrade.)
 
 Example
-'''
+```
 SIGpi install gqrx
-'''
+```
 
 ### Multi-Architecture
 Though our first priority of support platforms is the **Raspberry Pi4 4GB RAM** running **Raspberry Pi OS Full (64-bit)**, this build will install and run on the following:
