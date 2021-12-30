@@ -48,7 +48,7 @@ Though our first priority of support platforms is the **Raspberry Pi4 4GB RAM** 
 - Raspberry Pi4 4GB RAM running Raspberry Pi OS Full (32-bit)
 - Ubuntu 20.04 LTS (x86, x86_64, aarch64)
 
-### SIGINT Focused, NOT Amateur Radio
+### Amateur Radio is nice but we are SIGINT FOCUSED
 
 While tools are included for Amateur Radio, it is not this builds focus. We are focused on the ability to detect and decipher the range of RF signals around us from consumer IoT to critical infrastructure for educational purposes and provide tools to assist those with spectrum planning responsibiity to better visualize spectrum utilization around them.
 
