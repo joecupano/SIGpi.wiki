@@ -13,7 +13,9 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis o
 ### How about other architectures?
 The last build focused on Ubuntu 20.04 LTS on x86_64 can be found on the [SIGbox repo](https://github.com/joecupano/SIGbox)
 
-## Quick Install
+## Installation
+
+## For the impatient
 
 - Login as Pi on your **fresh install of Raspberry Pi OS Full**
 - Create a directory in your home directory called SIG and switch into it
@@ -28,6 +30,23 @@ git clone https://github.com/joecupano/SIGpi.git
 cd SIGpi
 ./SIGpi_installer.sh
 ```
+
+## For the pragmatic
+
+Follow the same instructions as for the impatient but add **base* as an option
+
+```
+./SIGpi_installer.sh base
+```
+This will installbare minimum software to enjoy receiving signals
+
+- RTLSDR
+- HackRF
+- LimeSDR
+- rtl_433
+- dump1090
+- GQRX
+- CubicSDR
 
 ## Features
 
