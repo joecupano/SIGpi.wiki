@@ -54,6 +54,8 @@ While tools are included for Amateur Radio, it is not this builds focus. We are 
 
 ## Development
 
+Compile output is shared below with that includes info that may be important for changes you wish to make.
+
 ### HackRF
 ```
 --   Found libusb-1.0, version 1.0.24
