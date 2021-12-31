@@ -15,7 +15,7 @@ The last build focused on Ubuntu 20.04 LTS on x86_64 can be found on the [SIGbox
 
 ## Installation
 
-## For the impatient
+### For the impatient
 
 - Login as Pi on your **fresh install of Raspberry Pi OS Full**
 - Create a directory in your home directory called SIG and switch into it
@@ -31,7 +31,7 @@ cd SIGpi
 ./SIGpi_installer.sh
 ```
 
-## For the pragmatic
+### For the pragmatic
 
 Follow the same instructions as for the impatient but add **base* as an option
 
