@@ -110,6 +110,7 @@ Libraries and Decoders
 * [sgp4](https://pypi.org/project/sgp4/) - Used for satellite trakcing given TLE data 
 * [rtl_433](https://github.com/merbanan/rtl_433)- Generic data receiver for UHF ISM Bands decoding popular sensors
 * [dump1090](https://github.com/antirez/dump1090) - Mode S decoder specifically designed for RTLSDR devices
+* [RadioSonde](https://github.com/rs1729/RS) - Various tools for Weather balloon telemetry
 * [libsigmf](https://github.com/deepsig/libsigmf) - Used for Signal Metadata Format - sharing of signal data 
 * [liquid-dsp](https://github.com/jgaeddert/liquid-dsp) - Digital Signal Processing (DSP) library 
 * [libbtbb](https://github.com/greatscottgadgets/libbtbb) - Bluetooth Baseband Library 
@@ -147,6 +148,9 @@ Other
 * [Audacity](https://www.audacityteam.org/) - Audio Editor
 * [PAVU](https://freedesktop.org/software/pulseaudio/pavucontrol/) - PulseAudio Control
 * [SPLAT](https://www.qsl.net/kd2bd/splat.html) - RF Signal Propagation, Loss, And Terrain analysis tool for 20 MHz to 20 GHz
+
+Most of the GUI applications you will find either via the **SigPi** or **Hamradio** menus. Many of the command line applications are accesiible via the 
+**SigPishell** menu. Each menu option opens up a temrinal window for that application and invokes its included help info. If a command line tool does not appear in the SigPishell menu, not it is in located in /usr/local/bin and in PATH.
 
 ## Tools
 
