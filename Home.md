@@ -216,7 +216,6 @@ So we go ahead an build from source and notice it wants to be a snowflake and co
 
 ### LimeSDR Suite
 Features enabled/disabled on RPi4 install
-
 ```
 -- Found FLTK: fltk_images;fltk_forms;fltk_gl;fltk  
 -- Could NOT find SoapySDR (missing: SoapySDR_DIR)
@@ -260,7 +259,6 @@ Features enabled/disabled on RPi4 install
 
 ### SoapySDR
 Features enabled/disabld on RPi4 install
-
 ```
 -- ######################################################
 -- ## SoapySDR enabled features
@@ -313,7 +311,6 @@ Available converters...
 
 ### HamLib 4.4 Notes
 Features enabled in RPi4 build
-
 ```
 ----------------------------------------------------------------------
 
@@ -344,5 +341,7 @@ Features enabled in RPi4 build
 -----------------------------------------------------------------------
 ```
 
+
 ## What Else
 Yes, I know there are more apps installed. There is no short-cut and must defer you to the documentation on their respective sites
+
