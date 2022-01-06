@@ -153,8 +153,6 @@ Other
 ### sigpi
 **sigpi** includes its own application management system akin to OS package management systems like APT. The difference is sigpi manages
 applications whether they are from the distro releases or compiled from other repos such as Github. This enables you to just install the **base** system and go back and add inidividual applications. sigpi can periodically be run to check on availability of new applications and upgrade them.
-
-Example
 ```
  Usage:    sigpi [ACTION] [TARGET]
 
@@ -340,7 +338,6 @@ Features enabled in RPi4 build
 
 -----------------------------------------------------------------------
 ```
-
 
 ## What Else
 Yes, I know there are more apps installed. There is no short-cut and must defer you to the documentation on their respective sites
