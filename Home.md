@@ -257,7 +257,7 @@ Features enabled/disabled on RPi4 install
 ```
 
 ### SoapySDR
-Features enabled/disabld on RPi4 install
+Features enabled/disabled on RPi4 install
 ```
 -- ######################################################
 -- ## SoapySDR enabled features
