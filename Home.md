@@ -2,22 +2,16 @@
 
 ## Introduction
 
-SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis on capabilities in the VHF, UHF, and SHF spectrum. For completeness, HF spectrum related software is included for optional install. This (bash) shell script builds SIGINT tools on a **Raspberry Pi4 4GB RAM**  with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**. The script MUST be run as user **pi**.
+SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis on capabilities in the VHF, UHF, and SHF spectrum. For completeness, HF spectrum related software is included for optional install. This (bash) shell script builds SIGINT tools on the following:
 
-## Requirements
-
-- [Raspberry Pi 4 4GB Model B ](https://www.amazon.com/CanaKit-Raspberry-4GB-Starter-Kit/dp/B07V5JTMV9) minimum
-- [32GB microSDHC card Class 10](https://www.amazon.com/gp/product/B06XWN9Q99)
-- [Raspberry Pi OS Full "Bullseye" 32 bit](https://www.raspberrypi.com/software/) or [64 Bit](https://downloads.raspberrypi.org/raspios_arm64/images/raspios_arm64-2021-11-08/)
-
-### How about other architectures?
-The last build focused on Ubuntu 20.04 LTS on x86_64 can be found on the [SIGbox repo](https://github.com/joecupano/SIGbox)
+- **Raspberry Pi4 4GB RAM** with 32GB microSD card running **Raspberry Pi OS Full (32 or 64-bit)**
+- **Ubuntu 20.04 LTS** on amd64 and aarch64
 
 ## Installation
 
 ### For the impatient
 
-- Login as Pi on your **fresh install of Raspberry Pi OS Full**
+- Login as Pi on your **fresh install of Raspberry Pi OS Full** OR as one with full sudo privileges on your **fresh install of Ubuntu 20.04 LTS**
 - Create a directory in your home directory called SIG and switch into it
 - Clone the SIGpi repo
 - Run **SIGpi_installer.sh**
@@ -73,68 +67,69 @@ While tools are included for Amateur Radio, it is not this builds focus. We are 
 
 ## Applications and Tools
 
-Total install time will take over three hours because of compile times for vairous components indicates below with an asterisk (*). SDRangel and its dependencies will use half of the time to compile - be patient. Below is a list of software included.
+Total install time will take over three hours because of compile times for various components. SDRangel and its dependencies will use half of the time to compile - be patient. Below is a list of software included.
 
 Device Drivers
-* [RTL-SDR](https://www.rtl-sdr.com/about-rtl-sdr/) RTL2832U & R820T2-Based *
-* [HackRF One](https://greatscottgadgets.com/hackrf/one/) Hack RF One *
-* [PlutoSDR](https://wiki.analog.com/university/tools/pluto) *
-* [LimeSuite](https://github.com/myriadrf/LimeSuite) *
-* [SoapySDR](https://github.com/pothosware/SoapySDR) SoapySDR Library *
-* [SoapyRemote](https://github.com/pothosware/SoapyRemote) Use any Soapy SDR Remotely *
-* SoapyRTLSDR Soapy SDR Module for RTLSDR *
-* SoapyHackRF Soapy SDR Module for HackRF One *
-* SoapyPlutoSDR Soapy SDR Module for PlutoSDR *
-* GPS client and NTP sync (gpsd gpsd-clients python-gps chrony)
+* [RTL-SDR](https://www.rtl-sdr.com/about-rtl-sdr/) - RTL2832U & R820T2-Based
+* [HackRF One](https://greatscottgadgets.com/hackrf/one/)
+* [PlutoSDR](https://wiki.analog.com/university/tools/pluto)
+* [LimeSuite](https://github.com/myriadrf/LimeSuite) 
+* [SoapySDR](https://github.com/pothosware/SoapySDR)
+* [SoapyRemote](https://github.com/pothosware/SoapyRemote)
+* SoapyRTLSDR
+* SoapyHackRF
+* SoapyPlutoSDR
+* Chrony - GPS client and NTP sync
 
 Libraries and Decoders
-* [aptdec](https://github.com/Xerbo/aptdec) *        NOAA satellite imagery decoder
-* cm256cc *
-* [dab-cmdline](https://github.com/JvanKatwijk/dab-cmdline) *   DABD/DAB+
-* [mbelib](https://github.com/szechyjs/mbelib) *        P25 Phase 1
-* [serialDV](https://github.com/f4exb/serialDV) *      Encode/Decode audio with AMBE3000 based devices (DMR, YSF, D-Star, etc)
-* [dsdcc](https://github.com/f4exb/dsdcc) *         Encode/Decode Digital Voice modes (DMR, YSF, D*Star, etc) 
-* [sgp4](https://pypi.org/project/sgp4/) *          Used for satellite trakcing given TLE data 
-* [rtl_433](https://github.com/merbanan/rtl_433)           Generic data receiver for UHF ISM Bands decoding popular sensors
-* [dump1090](https://github.com/antirez/dump1090)           Mode S decoder specifically designed for RTLSDR devices
-* [libsigmf](https://github.com/deepsig/libsigmf) *      Used for Signal Metadata Format - sharing of signal data 
-* [liquid-dsp](https://github.com/jgaeddert/liquid-dsp) *    Digital Signal Processing (DSP) library 
-* [libbtbb](https://github.com/greatscottgadgets/libbtbb) *       Bkuetooth Baseband Library 
-* [hamlib 4.4](https://hamlib.github.io/) *    API for controlling a myriad of radios 
+* [aptdec](https://github.com/Xerbo/aptdec) - NOAA satellite imagery decoder
+* cm256cc
+* [dab-cmdline](https://github.com/JvanKatwijk/dab-cmdline) - DABD/DAB+
+* [mbelib](https://github.com/szechyjs/mbelib) - P25 Phase 1
+* [serialDV](https://github.com/f4exb/serialDV) - Encode/Decode audio with AMBE3000 based devices (DMR, YSF, D-Star, etc)
+* [dsdcc](https://github.com/f4exb/dsdcc) - Encode/Decode Digital Voice modes (DMR, YSF, D*Star, etc) 
+* [sgp4](https://pypi.org/project/sgp4/) - Used for satellite trakcing given TLE data 
+* [rtl_433](https://github.com/merbanan/rtl_433)- Generic data receiver for UHF ISM Bands decoding popular sensors
+* [dump1090](https://github.com/antirez/dump1090) - Mode S decoder specifically designed for RTLSDR devices
+* [libsigmf](https://github.com/deepsig/libsigmf) - Used for Signal Metadata Format - sharing of signal data 
+* [liquid-dsp](https://github.com/jgaeddert/liquid-dsp) - Digital Signal Processing (DSP) library 
+* [libbtbb](https://github.com/greatscottgadgets/libbtbb) - Bluetooth Baseband Library 
+* [hamlib](https://hamlib.github.io/) - API for controlling a myriad of radios 
 
 SDR Applications
 * [GNURadio](https://github.com/gnuradio/gnuradio)
 * [GQRX](https://github.com/csete/gqrx)
-* [SDRangel](https://github.com/f4exb/sdrangel) *
-* [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus) *
-* [CubicSDR](https://cubicsdr.com/)        SDR Receiver
-* [CygnusRFI](https://github.com/0xCoto/CygnusRFI)        Radio Frequency Interference (RFI) analysis tool
+* [SDRangel](https://github.com/f4exb/sdrangel)
+* [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus)
+* [CubicSDR](https://cubicsdr.com/)
+* [CygnusRFI](https://github.com/0xCoto/CygnusRFI) - Radio Frequency Interference (RFI) analysis tool
 
 AFSK, FSK, Packet, APRS Communications
-* libax25         AFSK baseband audio library for AX.25 packet as used by APRS
-* ax25-apps       Command line AX.25 spps
-* ax25-tools      AX.25 for daemon interfaces
-* [direwolf](https://github.com/wb2osz/direwolf) *  Software “soundcard” AX.25 packet modem/TNC and APRS encoder/decoder
-* [HASviolet](https://github.com/hudsonvalleydigitalnetwork/hasviolet/wiki/HASviolet)   LoRa communications on 33cm band (902-928 MHz)
+* libax25 - AFSK baseband audio library for AX.25 packet as used by APRS
+* ax25-apps - Command line AX.25 spps
+* ax25-tools - AX.25 for daemon interfaces
+* [direwolf](https://github.com/wb2osz/direwolf) - Software “soundcard” AX.25 packet modem/TNC and APRS encoder/decoder
+* [HASviolet](https://github.com/hudsonvalleydigitalnetwork/hasviolet/wiki/HASviolet) (RPi only) LoRa communications on 33cm band (902-928 MHz)
 
 Amateur Radio
-* [Fldigi](https://sourceforge.net/p/fldigi/wiki/Home/)    GUI app for CW, PSK, MFSK, RTTY, Hell, DominoEX, Olivia, etc 
-* [js8call](http://js8call.com/) JS8 mode
-* [QSSTV](http://users.telenet.be/on4qz/index.html)     GUI app for SSTV
+* [Fldigi](https://sourceforge.net/p/fldigi/wiki/Home/) - GUI app for CW, PSK, MFSK, RTTY, Hell, DominoEX, Olivia, etc 
+* [js8call](http://js8call.com/) - JS8 mode
+* [QSSTV](http://users.telenet.be/on4qz/index.html) - GUI app for SSTV
 
 Satellite and Geo
-* [gpredict](https://github.com/csete/gpredict)        Satellite Tracking with Radio and Antenna Rotor Control
-* [xastir](http://xastir.org/index.php/Main_Page)          APRS Station Tracking and Reporting
-* [linpac](http://linpac.sourceforge.net/doc/manual.html)          Packet Radio Terminal with Mail Client
+* [gpredict](https://github.com/csete/gpredict) - Satellite Tracking with Radio and Antenna Rotor Control
+* [xastir](http://xastir.org/index.php/Main_Page) - APRS Station Tracking and Reporting
+* [linpac](http://linpac.sourceforge.net/doc/manual.html) - Packet Radio Terminal with Mail Client
 
 Tools
-* [Kismet](https://www.kismetwireless.net/)        Wireless sniffer and monitor
-* [Wireshark](https://www.wireshark.org/)     Network Traffic Analyzer
-* [Audacity](https://www.audacityteam.org/)      Audio Editor
-* [PAVU](https://freedesktop.org/software/pulseaudio/pavucontrol/)          PulseAudio Control
-* [SPLAT](https://www.qsl.net/kd2bd/splat.html)         RF Signal Propagation, Loss, And Terrain analysis tool for 20 MHz to 20 GHz
+* [Inspectrum](https://github.com/miek/inspectrum) - Tool for analysing captured signals from SDR (rtl_433) saved as raw data
+* [Kismet](https://www.kismetwireless.net/) - Wireless sniffer and monitor
+* [Wireshark](https://www.wireshark.org/) - Network Traffic Analyzer
+* [Audacity](https://www.audacityteam.org/) - Audio Editor
+* [PAVU](https://freedesktop.org/software/pulseaudio/pavucontrol/) - PulseAudio Control
+* [SPLAT](https://www.qsl.net/kd2bd/splat.html) - RF Signal Propagation, Loss, And Terrain analysis tool for 20 MHz to 20 GHz
 
-## Special Notes
+## Applications Notes
 
 ### [CubicSDR](https://github.com/cjcliffe/CubicSDR)
 
@@ -186,26 +181,8 @@ As quoted from the [WSJT-site](https://www.physics.princeton.edu/pulsar/k1jt/wsj
 
 So we go ahead an build from source and notice it wants to be a snowflake and compile and install its own Hamlib build because of two patches not accepted by Hamlib maintainers. Nevermind how long WSJT-X takes to compile. Since we are SIGINT first we decided to drop WSJT-X this release and let JS8CALL perform said duties. BTW, WSJT-X does not like being installed with JS8CALL given its use of wsjtx-data package.
 
-## Development
-
-Compile output is shared below with that includes info that may be important for changes you wish to make.
-
-### HackRF
-```
---   Found libusb-1.0, version 1.0.24
-CMake Warning (dev) at /usr/share/cmake-3.18/Modules/FindPackageHandleStandardArgs.cmake:273 (message):
-  The package name passed to `find_package_handle_standard_args` (LIBUSB)
-  does not match the name of the calling package (USB1).  This can lead to
-  problems in calling code that expects `find_package` result variables
-  (e.g., `_FOUND`) to follow a certain pattern.
-Call Stack (most recent call first):
-  cmake/modules/FindUSB1.cmake:39 (FIND_PACKAGE_HANDLE_STANDARD_ARGS)
-  libhackrf/CMakeLists.txt:48 (find_package)
-This warning is for project developers.  Use -Wno-dev to suppress it.
-
--- Found LIBUSB: /usr/lib/aarch64-linux-gnu/libusb-1.0.so  
-```
 ### LimeSDR Suite
+Features enabled/didabled on RPi4 install
 
 ```
 -- Found FLTK: fltk_images;fltk_forms;fltk_gl;fltk  
@@ -249,6 +226,7 @@ This warning is for project developers.  Use -Wno-dev to suppress it.
 ```
 
 ### SoapySDR
+Features enabled/disabld on RPi4 install
 
 ```
 -- ######################################################
@@ -300,10 +278,8 @@ Available converters...
  -    U8 -> [F32, S16, S8]
 ```
 
-
 ### HamLib 4.4 Notes
-
-Following library features are enabled with aarch64 build
+Features enabled in RPi4 build
 
 ```
 ----------------------------------------------------------------------
@@ -334,6 +310,7 @@ Following library features are enabled with aarch64 build
 
 -----------------------------------------------------------------------
 ```
+
 
 ## What Else
 Yes, I know there are more apps installed. There is no short-cut and must defer you to the documentation on their respective sites
