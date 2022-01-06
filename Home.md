@@ -5,13 +5,15 @@
 SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis on capabilities in the VHF, UHF, and SHF spectrum. For completeness, HF spectrum related software is included for optional install. This (bash) shell script builds SIGINT tools on the following:
 
 - **Raspberry Pi4 4GB RAM** with 32GB microSD card running **Raspberry Pi OS Full (32 or 64-bit)**
-- **Ubuntu 20.04 LTS** on amd64 and aarch64
+- **Ubuntu 20.04 LTS** on amd64 or aarch64 architecture
 
 ## Installation
 
 ### For the impatient
 
-- Login as Pi on your **fresh install of Raspberry Pi OS Full** OR as one with full sudo privileges on your **fresh install of Ubuntu 20.04 LTS**
+- Login as Pi on your **fresh install of Raspberry Pi OS Full** 
+                          OR 
+  Login as full sudo user on your **fresh install of Ubuntu 20.04 LTS**
 - Create a directory in your home directory called SIG and switch into it
 - Clone the SIGpi repo
 - Run **SIGpi_installer.sh**
@@ -20,27 +22,46 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis o
 ```
 sudo apt-get install -y build-essential cmake git
 mkdir ~/SIG && cd ~/SIG
+script INSTALL_LOG
 git clone https://github.com/joecupano/SIGpi.git
 cd SIGpi
 ./SIGpi_installer.sh
 ```
 
-### For the pragmatic
+### Bare essentials
 
-Follow the same instructions as for the impatient but add **base* as an option
+If you have an RTLSDR or HackRF and interested in just the bare essentials for seeing/hearing/capturing signals, follow the same instructions for the impatient but add **base** as an option
 
 ```
 ./SIGpi_installer.sh base
 ```
-This will installbare minimum software to enjoy receiving signals
+This will install the following:
 
-- RTLSDR
-- HackRF
+- RTLSDR and SoapyRTLSDR
+- HackRF and SoapyHackRF
 - LimeSDR
+- PlutoSDR and SoapyPlutoSDR
+- SoapyRemote
 - rtl_433
 - dump1090
 - GQRX
 - CubicSDR
+
+### Server Only
+
+This build can create a SoapSDR or RTLSDR server on **Raspberry Pi OS Lite (32 or 64-bit)** or **Ubuntu 20.04 Server LTS**. Follow the same instructions for the impatient but add **server** as an option
+```
+./SIGpi_installer.sh server
+```
+This will install the following:
+
+- RTLSDR and SoapyRTLSDR
+- HackRF and SoapyHackRF
+- LimeSDR
+- PlutoSDR and SoapyPlutoSDR
+- SoapyRemote
+- rtl_433
+- dump1090
 
 ## Features
 
@@ -62,11 +83,9 @@ Though our first priority of support platforms is the **Raspberry Pi4 4GB RAM** 
 - Ubuntu 20.04 LTS (x86, x86_64, aarch64)
 
 ### Amateur Radio is nice but we are SIGINT FOCUSED
-
 While tools are included for Amateur Radio, it is not this builds focus. We are focused on the ability to detect and decipher the range of RF signals around us from consumer IoT to critical infrastructure for educational purposes and provide tools to assist those with spectrum planning responsibiity to better visualize spectrum utilization around them.
 
-## Applications and Tools
-
+## Applications
 Total install time will take over three hours because of compile times for various components. SDRangel and its dependencies will use half of the time to compile - be patient. Below is a list of software included.
 
 Device Drivers
@@ -121,7 +140,7 @@ Satellite and Geo
 * [xastir](http://xastir.org/index.php/Main_Page) - APRS Station Tracking and Reporting
 * [linpac](http://linpac.sourceforge.net/doc/manual.html) - Packet Radio Terminal with Mail Client
 
-Tools
+Other
 * [Inspectrum](https://github.com/miek/inspectrum) - Tool for analysing captured signals from SDR (rtl_433) saved as raw data
 * [Kismet](https://www.kismetwireless.net/) - Wireless sniffer and monitor
 * [Wireshark](https://www.wireshark.org/) - Network Traffic Analyzer
@@ -129,46 +148,60 @@ Tools
 * [PAVU](https://freedesktop.org/software/pulseaudio/pavucontrol/) - PulseAudio Control
 * [SPLAT](https://www.qsl.net/kd2bd/splat.html) - RF Signal Propagation, Loss, And Terrain analysis tool for 20 MHz to 20 GHz
 
-## Applications Notes
+## Tools
+
+### sigpi
+**sigpi** includes its own application management system akin to OS package management systems like APT. The difference is sigpi manages
+applications whether they are from the distro releases or compiled from other repos such as Github. This enables you to just install the **base** system and go back and add inidividual applications. sigpi can periodically be run to check on availability of new applications and upgrade them.
+
+Example
+```
+ Usage:    sigpi [ACTION] [TARGET]
+
+        ACTION  
+                 install   install TARGET application from current release
+                 remove    remove installed TARGET application
+                 purge     remove installed TARGET application and purge configs
+                 update    check to see if new TARGET application available
+                 upgrade   upgrade TARGET application to latest release
+                 shell     wrap SIGpi environment variables around a TARGET script
+
+        TARGET
+                 A SIGpi package or script
+```
+
+## Applications Specific Notes
 
 ### [CubicSDR](https://github.com/cjcliffe/CubicSDR)
-
 Cross-Platform Software-Defined Radio Application. Used with SoapySDR capable devices such as RTLSDR and HackRF. 
 The RPi OS repo package is installed which is the latest version 0.2.5. It is included in the **base** install option. More information available from the [online documentation](https://cubicsdr.readthedocs.io/en/latest/) 
 
 ### [CygnusRFI](https://github.com/0xCoto/CygnusRFI)
-
 CygnusRFI is an easy-to-use open-source Radio Frequency Interference (RFI) analysis tool, based on Python and GNU Radio Companion (GRC) that is conveniently applicable to any ground station/radio telescope working with a GRC-supported software-defined radio (SDR). In addition to data acquisition, CygnusRFI also carries out automated analysis of the recorded data, producing a series of averaged spectra covering a wide range of frequencies of interest. CygnusRFI is built for ground station operators, radio astronomers, amateur radio operators and anyone who wishes to get an idea of how "radio-quiet" their environment is, using inexpensive instruments like SDRs.
 
 Menu launches you into a terminal session in the CygnusRFI directory
 
 ### [DireWolf](https://github.com/wb2osz/direwolf)
-
 DireWolf needs to be running for APRS and Packet applications to have use the AX0 interface defined in the previou section. You will need to configure your callsign, the soundcard device to use, and whether using PTT or VOX in the **/usr/local/etc/direwolf/direwolf.conf** file. The conf file itself is well documented in how to configure else consult the [DireWolf online docs](https://github.com/wb2osz/direwolf/tree/master/doc).
 
 Because a number of factors go into a successful DireWolf setup with your transceiver, configuration discussion is deferred to the [official DireWolf documentation](https://github.com/wb2osz/direwolf/tree/master/doc).
 
 ### [Flarq](http://www.w1hkj.com/FlarqHelpFiles/)
-
 Fast Light Automatic Repeat reQuest is a file transfer application that is based on the ARQ specification capable capable of transmitting and receiving frames of ARQ data via FLDIGI. Program data exchange between FLARQ and FLDIGI is accomplished using a localhost socket interface. The socket interface requires that one program act as the server and the other the client. FLARQ is a client program and FLDIGI is a server program. FLARQ will not execute unless FLDIGI is already running. See the [online documentation](http://www.w1hkj.com/FlarqHelpFiles/) for more info.
 
 ### [Fldigi](http://www.w1hkj.com/FldigiHelp/index.html)
-
 Fldigi is a modem program which supports many classic digital modes used by Amateur Radio operators today (CW, RTTY, MFSK, PSK31, and many others). It is used with a USB sound dongle as a simple two-way data modem connected to the microphone and headphone connections of an amateur radio SSB transceiver or an FM two way radio.
 
 The RPi OS repo package is installed which is version 4.1.18. More information available from the [online documentation](http://www.w1hkj.com/FldigiHelp/index.html) For advanced Linux users, a build script is included to download and compile
 the most recent version 4.1.20  (pkg_fldigi4120)
 
 ### GNURadio 
-
 GNURadio 3.8 is the default install from the RPi OS repo. GNURadio 3.9 is compiled from source. Consult the [online documentation](https://wiki.gnuradio.org/index.php/Main_Page) for usage details.
 
 ### [JS8CALL](http://js8call.com/)
-
 S8Call is a derivative of the WSJT-X application, restructured and redesigned for message passing using a custom FT8 modulation called JS8. It is not supported by nor endorsed by the WSJT-X development group.
 
 ### [LinPAC](http://linpac.sourceforge.net/overview.php)
-
 Packet radio terminal used for AX.25 commuications.
 
 ### Xastir
@@ -177,12 +210,12 @@ Xastir is an application that provides geospatial mappng of APRS signals. It nee
 ### WSJT-X ... not
 As quoted from the [WSJT-site](https://www.physics.princeton.edu/pulsar/k1jt/wsjtx.html) 
 
-"Note: these packages are unlikely to install properly on Linux distributions with required dependencies at lower versions than those on the named distributions. In such cases building from source is the correct way to install WSJT-X."
+>"Note: these packages are unlikely to install properly on Linux distributions with required dependencies at lower versions than those on the named >distributions. In such cases building from source is the correct way to install WSJT-X."
 
 So we go ahead an build from source and notice it wants to be a snowflake and compile and install its own Hamlib build because of two patches not accepted by Hamlib maintainers. Nevermind how long WSJT-X takes to compile. Since we are SIGINT first we decided to drop WSJT-X this release and let JS8CALL perform said duties. BTW, WSJT-X does not like being installed with JS8CALL given its use of wsjtx-data package.
 
 ### LimeSDR Suite
-Features enabled/didabled on RPi4 install
+Features enabled/disabled on RPi4 install
 
 ```
 -- Found FLTK: fltk_images;fltk_forms;fltk_gl;fltk  
@@ -311,7 +344,5 @@ Features enabled in RPi4 build
 -----------------------------------------------------------------------
 ```
 
-
 ## What Else
 Yes, I know there are more apps installed. There is no short-cut and must defer you to the documentation on their respective sites
-
