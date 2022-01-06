@@ -215,9 +215,6 @@ So we go ahead an build from source and notice it wants to be a snowflake and co
 ### LimeSDR Suite
 Features enabled/disabled on RPi4 install
 ```
--- Found FLTK: fltk_images;fltk_forms;fltk_gl;fltk  
--- Could NOT find SoapySDR (missing: SoapySDR_DIR)
--- 
 -- ######################################################
 -- ## LimeSuite enabled features
 -- ######################################################
