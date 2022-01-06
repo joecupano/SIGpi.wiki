@@ -15,7 +15,7 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis o
                           OR 
   Login as full sudo user on your **fresh install of Ubuntu 20.04 LTS**
 - Create a directory in your home directory called SIG and switch into it
-- Clone the SIGpi repo
+- Clone the [SIGpi repo](https://github.com/joecupano/SIGpi)
 - Run **SIGpi_installer.sh**
 - Follow script instructions.
 
