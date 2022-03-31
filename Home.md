@@ -7,6 +7,34 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis o
 - **Raspberry Pi4 4GB RAM** with 32GB microSD card running **Raspberry Pi OS Full (32 or 64-bit)**
 - **Ubuntu 20.04 LTS** on amd64 or aarch64 architecture
 
+## Features
+
+### Upgrade with modules, not fresh images
+SIGpi includes it's own package manager to update applications to their latest releases using familiar syntax from package management systems
+
+```
+Usage: sigpi [ACTION] [TARGET]
+          ACTION  
+                 install   install TARGET from current release
+                 remove    remove installed TARGET
+                 purge     remove installed TARGET and purge configs
+                 update    check to see if new TARGET available
+                 upgrade   upgrade TARGET to latest release
+
+          TARGET
+                 A SIGpi package
+```
+### Quarterly Package Updates
+Best efforts made for quarterly update (or earlier) of popular SDR packages such as SDRangel and SDR++
+
+### Add/Remove Packages anytime
+Perhaps you forgot to add an application during your initial run of SIGpi_installer or there is a new software release available of SDRangel. SIGpi includes its own package management tool for software it supports using similar syntax distro package managers like APT (install, remove, purge, update, upgrade.)
+
+Example
+```
+SIGpi install gqrx
+```
+
 ## Installation
 
 ### For the impatient
@@ -44,18 +72,6 @@ This will install the following:
 - rtl_433
 - dump1090
 
-## Features
-
-### Current or -1 Releases
-We make best effort to include the most recent releases of popular packages and include tools to update your install
-
-### Installs and Updates
-Perhaps you forgot to add an application during your initial run of SIGpi_installer or there is a new software release available of SDRangel. SIGpi includes its own package management tool for software it supports using similar syntax distro package managers like APT (install, remove, purge, update, upgrade.)
-
-Example
-```
-SIGpi install gqrx
-```
 
 ### Multi-Architecture
 Though our first priority of support platforms is the **Raspberry Pi4 4GB RAM** running **Raspberry Pi OS Full (64-bit)**, this build will install and run on the following:
