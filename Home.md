@@ -28,30 +28,11 @@ cd SIGpi
 ./SIGpi_installer.sh
 ```
 
-### Bare essentials
+### Node
 
-If you have an RTLSDR or HackRF and interested in just the bare essentials for seeing/hearing/capturing signals, follow the same instructions for the impatient but add **base** as an option
-
+This option creates a SDR RX server with your choice of SoapySDR or RTLSDR server. This build can be installed on **Raspberry Pi OS Lite (32 or 64-bit)** or **Ubuntu 20.04 Server LTS**. Follow the same instructions for the impatient but add **node** as an option
 ```
-./SIGpi_installer.sh base
-```
-This will install the following:
-
-- RTLSDR and SoapyRTLSDR
-- HackRF and SoapyHackRF
-- LimeSDR
-- PlutoSDR and SoapyPlutoSDR
-- SoapyRemote
-- rtl_433
-- dump1090
-- GQRX
-- CubicSDR
-
-### Server Only
-
-This build can create a SoapSDR or RTLSDR server on **Raspberry Pi OS Lite (32 or 64-bit)** or **Ubuntu 20.04 Server LTS**. Follow the same instructions for the impatient but add **server** as an option
-```
-./SIGpi_installer.sh server
+./SIGpi_installer.sh node
 ```
 This will install the following:
 
