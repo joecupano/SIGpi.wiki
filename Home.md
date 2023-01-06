@@ -5,7 +5,7 @@
 SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis on capabilities in the VHF, UHF, and SHF spectrum. For completeness, HF spectrum related software is included for optional install. This (bash) shell script builds SIGINT tools on the following:
 
 - **Raspberry Pi4 4GB RAM** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
-- **Ubuntu 20.04 LTS** on amd64 or aarch64 architecture
+- **Ubuntu 20.04 LTS** or **Ubuntu 22.04 LTS** on amd64 or aarch64 architecture
 
 ## Features
 
