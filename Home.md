@@ -39,7 +39,7 @@ SIGpi install gqrx
 
 - Login as Pi on your **fresh install of Raspberry Pi OS Full** 
                           OR 
-  Login as full sudo user on your **fresh install of Ubuntu 20.04 LTS**
+  Login as full sudo user on your **fresh install of Ubuntu**
 - Create a directory in your home directory called SIG and switch into it
 - Clone the [SIGpi repo](https://github.com/joecupano/SIGpi)
 - Run **SIGpi_installer.sh**
@@ -69,13 +69,6 @@ This will install the following:
 - SoapyRemote
 - rtl_433
 - dump1090
-
-
-### Multi-Architecture
-Though our first priority of support platforms is the **Raspberry Pi4 4GB RAM** running **Raspberry Pi OS Full (64-bit)**, this build will install and run on the following:
-
-- Raspberry Pi4 4GB RAM running Raspberry Pi OS Full (32-bit)
-- Ubuntu 20.04 LTS (x86, x86_64, aarch64)
 
 ### Amateur Radio is nice but we are SIGINT FOCUSED
 While tools are included for Amateur Radio, it is not this builds focus. We are focused on the ability to detect and decipher the range of RF signals around us from consumer IoT to critical infrastructure for educational purposes and provide tools to assist those with spectrum planning responsibiity to better visualize spectrum utilization around them.
@@ -137,14 +130,13 @@ Satellite and Geo
 * [linpac](http://linpac.sourceforge.net/doc/manual.html) - Packet Radio Terminal with Mail Client
 
 Other
-* [Inspectrum](https://github.com/miek/inspectrum) - Tool for analysing captured signals from SDR (rtl_433) saved as raw data
 * [Kismet](https://www.kismetwireless.net/) - Wireless sniffer and monitor
 * [Wireshark](https://www.wireshark.org/) - Network Traffic Analyzer
 * [Audacity](https://www.audacityteam.org/) - Audio Editor
 * [PAVU](https://freedesktop.org/software/pulseaudio/pavucontrol/) - PulseAudio Control
 * [SPLAT](https://www.qsl.net/kd2bd/splat.html) - RF Signal Propagation, Loss, And Terrain analysis tool for 20 MHz to 20 GHz
 
-Most of the GUI applications you will find either via the **SigPi** or **Hamradio** menus. Many of the command line applications are accesiible via the 
+Most of the GUI applications you will find either via the **SigPi** or **Hamradio** menus. Many of the command line applications are accessible via the 
 **SigPishell** menu. Each menu option opens up a temrinal window for that application and invokes its included help info. If a command line tool does not appear in the SigPishell menu, not it is in located in /usr/local/bin and in PATH.
 
 ## Tools
@@ -197,7 +189,7 @@ The RPi OS repo package is installed which is version 4.1.18. More information a
 the most recent version 4.1.20  (pkg_fldigi4120)
 
 ### GNURadio 
-GNURadio 3.8 is the default install from the RPi OS repo. GNURadio 3.9 is compiled from source. Consult the [online documentation](https://wiki.gnuradio.org/index.php/Main_Page) for usage details.
+GNURadio 3.8 is the default install from the RPi OS repo. GNURadio 3.9 and 3.10 options are compiled from source. Consult the [online documentation](https://wiki.gnuradio.org/index.php/Main_Page) for usage details.
 
 ### [JS8CALL](http://js8call.com/)
 S8Call is a derivative of the WSJT-X application, restructured and redesigned for message passing using a custom FT8 modulation called JS8. It is not supported by nor endorsed by the WSJT-X development group.
