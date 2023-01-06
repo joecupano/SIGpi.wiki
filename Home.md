@@ -4,7 +4,7 @@
 
 SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis on capabilities in the VHF, UHF, and SHF spectrum. For completeness, HF spectrum related software is included for optional install. This (bash) shell script builds SIGINT tools on the following:
 
-- **Raspberry Pi4 4GB RAM** with 32GB microSD card running **Raspberry Pi OS Full (32 or 64-bit)**
+- **Raspberry Pi4 4GB RAM** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
 - **Ubuntu 20.04 LTS** on amd64 or aarch64 architecture
 
 ## Features
@@ -24,8 +24,6 @@ Usage: sigpi [ACTION] [TARGET]
           TARGET
                  A SIGpi package
 ```
-### Quarterly Package Updates
-Best efforts made for quarterly update (or earlier) of popular SDR packages such as SDRangel and SDR++
 
 ### Add/Remove Packages anytime
 Perhaps you forgot to add an application during your initial run of SIGpi_installer or there is a new software release available of SDRangel. SIGpi includes its own package management tool for software it supports using similar syntax distro package managers like APT (install, remove, purge, update, upgrade.)
