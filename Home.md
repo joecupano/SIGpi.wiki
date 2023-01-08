@@ -200,12 +200,10 @@ Packet radio terminal used for AX.25 commuications.
 ### Xastir
 Xastir is an application that provides geospatial mappng of APRS signals. It needs to configured to use the RF interface provided by DireWolf. You must start Direwolf in a separately terminal window before you start Xastir. Be sure to consult [Xastir online documentation](https://xastir.org/index.php/Main_Page) for more info.
 
-### WSJT-X ... not
-As quoted from the [WSJT-site](https://www.physics.princeton.edu/pulsar/k1jt/wsjtx.html) 
-
->"Note: these packages are unlikely to install properly on Linux distributions with required dependencies at lower versions than those on the named >distributions. In such cases building from source is the correct way to install WSJT-X."
-
-So we go ahead an build from source and notice it wants to be a snowflake and compile and install its own Hamlib build because of two patches not accepted by Hamlib maintainers. Nevermind how long WSJT-X takes to compile. Since we are SIGINT first we decided to drop WSJT-X this release and let JS8CALL perform said duties. BTW, WSJT-X does not like being installed with JS8CALL given its use of wsjtx-data package.
+### WSJT-X ... well
+Since stable arm64 and amd64 packages are available from the WSJTX team, we opted to add WSJTX back in.
+Remonder, WSJT-X does not like being installed with JS8CALL given its use of wsjtx-data package.
+release and let JS8CALL perform said duties. BTW, WSJT-X does not like being installed with JS8CALL given its use of wsjtx-data package.
 
 ### LimeSDR Suite
 Features enabled/disabled on RPi4 install
