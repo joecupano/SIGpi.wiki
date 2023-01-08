@@ -299,12 +299,12 @@ Available converters...
  -    U8 -> [F32, S16, S8]
 ```
 
-### HamLib 4.4 Notes
+### HamLib 4.5.X Notes
 Features enabled in RPi4 build
 ```
 ----------------------------------------------------------------------
 
- Hamlib Version 4.4 configuration:
+ Hamlib Version 4.5.3 configuration:
 
  Prefix 	/usr/local
  Preprocessor	gcc -E 
@@ -323,12 +323,14 @@ Features enabled in RPi4 build
 
     Enable HTML rig feature matrix  no
     Enable WinRadio		    yes
+    Enable Parallel		    yes
     Enable USRP 		    no
     Enable USB backends 	    yes
     Enable shared libs		    yes
     Enable static libs		    yes
 
 -----------------------------------------------------------------------
+
 ```
 
 ## What Else
