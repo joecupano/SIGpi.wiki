@@ -5,7 +5,7 @@
 SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis on capabilities in the VHF, UHF, and SHF spectrum. For completeness, HF spectrum related software is included for optional install. This (bash) shell script builds SIGINT tools on the following:
 
 - **Raspberry Pi4 4GB RAM** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
-- **Ubuntu 20.04 LTS** or **Ubuntu 22.04 LTS** on amd64 or aarch64 architecture
+- **Ubuntu 22.04 LTS** on amd64 or arm64 architecture
 
 ## Features
 
@@ -13,7 +13,7 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis o
 SIGpi includes it's own package manager to update applications to their latest releases using familiar syntax from package management systems
 
 ```
-Usage: sigpi [ACTION] [TARGET]
+Usage: SIGpi [ACTION] [TARGET]
           ACTION  
                  install   install TARGET from current release
                  remove    remove installed TARGET
@@ -30,7 +30,7 @@ Perhaps you forgot to add an application during your initial run of SIGpi_instal
 
 Example
 ```
-SIGpi install gqrx
+SIGpi install sdrpp
 ```
 
 ## Installation
@@ -106,7 +106,6 @@ Libraries and Decoders
 
 SDR Applications
 * [GNURadio](https://github.com/gnuradio/gnuradio)
-* [GQRX](https://github.com/csete/gqrx)
 * [SDRangel](https://github.com/f4exb/sdrangel)
 * [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus)
 * [CubicSDR](https://cubicsdr.com/)
@@ -123,6 +122,7 @@ Amateur Radio
 * [Fldigi](https://sourceforge.net/p/fldigi/wiki/Home/) - GUI app for CW, PSK, MFSK, RTTY, Hell, DominoEX, Olivia, etc 
 * [js8call](http://js8call.com/) - JS8 mode
 * [QSSTV](http://users.telenet.be/on4qz/index.html) - GUI app for SSTV
+* [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html) - FT4, FT8, JT4, JT9, JT65, Q65, MSK144
 
 Satellite and Geo
 * [gpredict](https://github.com/csete/gpredict) - Satellite Tracking with Radio and Antenna Rotor Control
@@ -141,11 +141,11 @@ Most of the GUI applications you will find either via the **SigPi** or **Hamradi
 
 ## Tools
 
-### sigpi
+### SIGpi
 **sigpi** includes its own application management system akin to OS package management systems like APT. The difference is sigpi manages
 applications whether they are from the distro releases or compiled from other repos such as Github. This enables you to just install the **base** system and go back and add inidividual applications. sigpi can periodically be run to check on availability of new applications and upgrade them.
 ```
- Usage:    sigpi [ACTION] [TARGET]
+ Usage:    SIGpi [ACTION] [TARGET]
 
         ACTION  
                  install   install TARGET application from current release
