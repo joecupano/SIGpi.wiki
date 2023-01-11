@@ -2,18 +2,55 @@
 
 ## Introduction
 
-SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis on capabilities in the VHF, UHF, and SHF spectrum. For completeness, HF spectrum related software is included for optional install. This (bash) shell script builds SIGINT tools on the following:
+SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis on capabilities in the VHF, UHF, and SHF spectrum. For completeness, HF spectrum related software is included for optional install. This (bash) shell script builds SIGINT tools on the following platforms:
 
 - **Raspberry Pi4 4GB RAM** or **Raspberry Pi 400** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
-- **Ubuntu 22.04 LTS** on amd64 or arm64 architecture
+- **Ubuntu 22.04 LTS** on arm64 and amd64
+
+A headless server only install (Node Install) can be performed on **Raspberry Pi3 B+** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
+
+Be sure to check the [wiki](https://github.com/joecupano/SIGpi/wiki)
+
+## Installation
+
+- Login as pi or sudo user on supported platform
+- Update and install pre-requisite packages to install SIGpi
+
+```
+sudo apt update && sudo apt upgrade
+sudo apt-get install -y build-essential cmake git
+```
+
+- From your home directory, create a directory called SIG and switch into it
+
+```
+mkdir ~/SIG && cd ~/SIG
+```
+
+- Clone the SIGpi repo
+
+```
+git clone https://github.com/joecupano/SIGpi.git
+```
+
+- Change into the new SIGpi directory and run **SIGpi_installer.sh**  (Node install run **SIGpi_installer.sh node** )
+
+
+```
+cd SIGpi
+./SIGpi_installer.sh
+```
 
 ## Features
+
+### Headless Servers (Node Install)
+This is for headless SDR servers requiring no desktop. This will install RTLTCP, SoapySDRServer, and SDRangelsrv
 
 ### Upgrade with modules, not fresh images
 SIGpi includes it's own package manager to update applications to their latest releases using familiar syntax from package management systems
 
 ```
-Usage: SIGpi [ACTION] [TARGET]
+Usage: sigpi [ACTION] [TARGET]
           ACTION  
                  install   install TARGET from current release
                  remove    remove installed TARGET
@@ -25,53 +62,32 @@ Usage: SIGpi [ACTION] [TARGET]
                  A SIGpi package
 ```
 
+You can update packages in your existing SIGpi install with the following commands using **SDRangel** and **SDR++** as examples:
+
+```
+SIGpi purge sdrangel
+SIGpi install sdrangel
+SIGpi purge sdrpp
+SIGpi install sdrpp
+```
+
 ### Add/Remove Packages anytime
 Perhaps you forgot to add an application during your initial run of SIGpi_installer or there is a new software release available of SDRangel. SIGpi includes its own package management tool for software it supports using similar syntax distro package managers like APT (install, remove, purge, update, upgrade.)
 
 Example
 ```
-SIGpi install sdrpp
+SIGpi install gqrx
 ```
 
-## Installation
+### Package Updates
+Best efforts made to update releases when significant releases (X.Y) are made available for component packages with speciall attention to popular SDR packages like SDRangel and SDR++
 
-### For the impatient
-
-- Login as Pi on your **fresh install of Raspberry Pi OS Full** 
-                          OR 
-  Login as full sudo user on your **fresh install of Ubuntu**
-- Create a directory in your home directory called SIG and switch into it
-- Clone the [SIGpi repo](https://github.com/joecupano/SIGpi)
-- Run **SIGpi_installer.sh**
-- Follow script instructions.
-
-```
-sudo apt-get install -y build-essential cmake git
-mkdir ~/SIG && cd ~/SIG
-script INSTALL_LOG
-git clone https://github.com/joecupano/SIGpi.git
-cd SIGpi
-./SIGpi_installer.sh
-```
-
-### Node
-
-This option creates a SDR RX server with your choice of SoapySDR or RTLSDR server. This build can be installed on **Raspberry Pi OS Lite (32 or 64-bit)** or **Ubuntu 20.04 Server LTS**. Follow the same instructions for the impatient but add **node** as an option
-```
-./SIGpi_installer.sh node
-```
-This will install the following:
-
-- RTLSDR and SoapyRTLSDR
-- HackRF and SoapyHackRF
-- LimeSDR
-- PlutoSDR and SoapyPlutoSDR
-- SoapyRemote
-- rtl_433
-- dump1090
+### Multi-Architecture
+Though our first priority of support platforms is the **Raspberry Pi4 4GB RAM** running **Raspberry Pi OS Full (64-bit)**, this build will install and run on **Ubuntu 22.04 LTS** (amd64 and aarch64)
 
 ### Amateur Radio is nice but we are SIGINT FOCUSED
 While tools are included for Amateur Radio, it is not this builds focus. We are focused on the ability to detect and decipher the range of RF signals around us from consumer IoT to critical infrastructure for educational purposes and provide tools to assist those with spectrum planning responsibiity to better visualize spectrum utilization around them.
+
 
 ## Applications
 Total install time will take over three hours because of compile times for various components. SDRangel and its dependencies will use half of the time to compile - be patient. Below is a list of software included.
