@@ -151,8 +151,8 @@ Other
 * [PAVU](https://freedesktop.org/software/pulseaudio/pavucontrol/) - PulseAudio Control
 * [SPLAT](https://www.qsl.net/kd2bd/splat.html) - RF Signal Propagation, Loss, And Terrain analysis tool for 20 MHz to 20 GHz
 
-Most of the GUI applications you will find either via the **SigPi** or **Hamradio** menus. Many of the command line applications are accessible via the 
-**SigPishell** menu. Each menu option opens up a temrinal window for that application and invokes its included help info. If a command line tool does not appear in the SigPishell menu, not it is in located in /usr/local/bin and in PATH.
+Most of the GUI applications you will find via the **SIGpi**,**Hamradio** or other menus. Many of the command line applications are accessible via the 
+**SIGpi shell** menu. Each menu option opens up a terminal window for that application and invokes its included help info. If a command line tool does not appear in the SIGpi shell menu, not it is in located in /usr/local/bin and in PATH.
 
 ## Tools
 
@@ -174,15 +174,14 @@ applications whether they are from the distro releases or compiled from other re
                  A SIGpi package or script
 ```
 ### Streaming Audio 
-(Will be available in SIGpi 5.2 for Desktop)
 Perhaps you want to remotely connect to your SIGpi box and listen from a more comfortable location. **VNC** which is included will let you remotely see and touch but not hear audio. For audio we configure via **Preferences > PulseAudio Preferences** in the **Network Access** and **Network Server** tabs. 
 In Network Access check the first box and in Network Server check the first four boxes.
 
-## Applications Specific Notes
+## Notes for specific Applications
 
 ### [CubicSDR](https://github.com/cjcliffe/CubicSDR)
 Cross-Platform Software-Defined Radio Application. Used with SoapySDR capable devices such as RTLSDR and HackRF. 
-The RPi OS repo package is installed which is the latest version 0.2.5. It is included in the **base** install option. More information available from the [online documentation](https://cubicsdr.readthedocs.io/en/latest/) 
+The RPi OS repo package is installed which is the latest version 0.2.5.More information available from the [online documentation](https://cubicsdr.readthedocs.io/en/latest/) 
 
 ### [CygnusRFI](https://github.com/0xCoto/CygnusRFI)
 CygnusRFI is an easy-to-use open-source Radio Frequency Interference (RFI) analysis tool, based on Python and GNU Radio Companion (GRC) that is conveniently applicable to any ground station/radio telescope working with a GRC-supported software-defined radio (SDR). In addition to data acquisition, CygnusRFI also carries out automated analysis of the recorded data, producing a series of averaged spectra covering a wide range of frequencies of interest. CygnusRFI is built for ground station operators, radio astronomers, amateur radio operators and anyone who wishes to get an idea of how "radio-quiet" their environment is, using inexpensive instruments like SDRs.
@@ -200,14 +199,19 @@ Fast Light Automatic Repeat reQuest is a file transfer application that is based
 ### [Fldigi](http://www.w1hkj.com/FldigiHelp/index.html)
 Fldigi is a modem program which supports many classic digital modes used by Amateur Radio operators today (CW, RTTY, MFSK, PSK31, and many others). It is used with a USB sound dongle as a simple two-way data modem connected to the microphone and headphone connections of an amateur radio SSB transceiver or an FM two way radio.
 
-The RPi OS repo package is installed which is version 4.1.18. More information available from the [online documentation](http://www.w1hkj.com/FldigiHelp/index.html) For advanced Linux users, a build script is included to download and compile
-the most recent version 4.1.20  (pkg_fldigi4120)
+The RPi OS repo package is installed which is version 4.1.18 for RPi and 4.1.20 for Ubuntu 22.04. More information available from the [online documentation](http://www.w1hkj.com/FldigiHelp/index.html) For advanced RPi OS users, a build script is included to download and compile
+the most recent version 4.1.20. Remove the old package then install new
+
+```
+SIGpi remove fldigi
+SIGpi install fldigi4120
+```
 
 ### GNURadio 
-GNURadio 3.8 is the default install from the RPi OS repo. GNURadio 3.9 and 3.10 options are compiled from source. Consult the [online documentation](https://wiki.gnuradio.org/index.php/Main_Page) for usage details.
+GNURadio 3.10.X is compiled from source during installation for both amd64 and arm64 platforms. Consult the [online documentation](https://wiki.gnuradio.org/index.php/Main_Page) for usage details.
 
 ### [JS8CALL](http://js8call.com/)
-S8Call is a derivative of the WSJT-X application, restructured and redesigned for message passing using a custom FT8 modulation called JS8. It is not supported by nor endorsed by the WSJT-X development group.
+JS8Call is a derivative of the WSJT-X application, restructured and redesigned for message passing using a custom FT8 modulation called JS8. It is not supported by nor endorsed by the WSJT-X development group. Note that WSJT-X conflicts with JS8CALL given both use wsjtx-data package. It's installation will conflict with the WSJT-X application.
 
 ### [LinPAC](http://linpac.sourceforge.net/overview.php)
 Packet radio terminal used for AX.25 commuications.
@@ -215,9 +219,9 @@ Packet radio terminal used for AX.25 commuications.
 ### Xastir
 Xastir is an application that provides geospatial mappng of APRS signals. It needs to configured to use the RF interface provided by DireWolf. You must start Direwolf in a separately terminal window before you start Xastir. Be sure to consult [Xastir online documentation](https://xastir.org/index.php/Main_Page) for more info.
 
-### WSJT-X ... well
+### WSJT-X
 Since stable arm64 and amd64 packages are available from the WSJTX team, we opted to add WSJTX back in.
-Remonder, WSJT-X does not like being installed with JS8CALL given its use of wsjtx-data package.
+Reminder, WSJT-X does not like being installed with JS8CALL given its use of wsjtx-data package.
 release and let JS8CALL perform said duties. BTW, WSJT-X does not like being installed with JS8CALL given its use of wsjtx-data package.
 
 ### LimeSDR Suite
