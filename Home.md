@@ -9,7 +9,6 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis o
 
 A headless server only install (Node Install) can be performed on **Raspberry Pi3 B+** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
 
-Be sure to check the [wiki](https://github.com/joecupano/SIGpi/wiki)
 
 ## Installation
 
