@@ -75,7 +75,7 @@ Perhaps you forgot to add an application during your initial run of SIGpi_instal
 
 Example
 ```
-SIGpi install gqrx
+SIGpi install kismet
 ```
 
 ### Package Updates
@@ -130,6 +130,7 @@ Applications
 * [HASviolet](https://github.com/hudsonvalleydigitalnetwork/hasviolet/wiki/HASviolet) (RPi only) LoRa communications on 33cm band (902-928 MHz)
 * [Inspectrum](https://github.com/miek/inspectrum) - Captured signal analysis
 * [Kismet](https://www.kismetwireless.net/) - wireless reconnaissance and intrusion detection
+* [Multimon-NG](https://github.com/EliasOenal/multimon-ng) - decodes POCSAG, etc
 * [NRSC5](https://github.com/theori-io/nrsc5) - HD Radio decoder
 * [PAVU](https://freedesktop.org/software/pulseaudio/pavucontrol/) - PulseAudio Control
 * [SDRangel](https://github.com/f4exb/sdrangel)
