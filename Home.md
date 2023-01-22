@@ -103,6 +103,7 @@ Device Drivers
 * SoapyHackRF
 * SoapyPlutoSDR
 * SoapyRTLSDR
+* [Ubertooth](https://github.com/greatscottgadgets/ubertooth) - Ubertooth support
 
 Libraries and Decoders
 * [aptdec](https://github.com/Xerbo/aptdec) - NOAA satellite imagery decoder
