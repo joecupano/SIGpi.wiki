@@ -120,20 +120,24 @@ Libraries and Decoders
 * [sgp4](https://pypi.org/project/sgp4/) - Used for satellite tracking given TLE data 
 
 Applications
+* [Audacity](https://www.audacityteam.org/) - Audio Editor
 * [bettercap](https://www.bettercap.org/) wireless signal reconnaissance
 * Chrony - NTP sync
+* [CubicSDR](https://cubicsdr.com/)
+* [CygnusRFI](https://github.com/0xCoto/CygnusRFI) - Radio Frequency Interference (RFI) analysis tool
 * [dump1090](https://github.com/antirez/dump1090) - Mode S decoder specifically designed for RTLSDR devices
 * [GNURadio](https://github.com/gnuradio/gnuradio)
 * [HASviolet](https://github.com/hudsonvalleydigitalnetwork/hasviolet/wiki/HASviolet) (RPi only) LoRa communications on 33cm band (902-928 MHz)
 * [Inspectrum](https://github.com/miek/inspectrum) - Captured signal analysis
 * [Kismet](https://www.kismetwireless.net/) - wireless reconnaissance and intrusion detection
 * [NRSC5](https://github.com/theori-io/nrsc5) - HD Radio decoder
+* [PAVU](https://freedesktop.org/software/pulseaudio/pavucontrol/) - PulseAudio Control
 * [SDRangel](https://github.com/f4exb/sdrangel)
 * [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus)
-* [CubicSDR](https://cubicsdr.com/)
-* [CygnusRFI](https://github.com/0xCoto/CygnusRFI) - Radio Frequency Interference (RFI) analysis tool
+* [SPLAT](https://www.qsl.net/kd2bd/splat.html) - RF Signal Propagation, Loss, And Terrain analysis tool for 20 MHz to 20 GHz
+* [Wireshark](https://www.wireshark.org/) - Network Traffic Analyzer
 
-AFSK, FSK, Packet, APRS Communications
+AFSK, FSK, Packet, APRS Communications* [HASviolet](https://github.com/hudsonvalleydigitalnetwork/hasviolet/wiki/HASviolet) (RPi only) LoRa communications on 33cm band (902-928 MHz)
 * ax25-apps - Command line AX.25 spps
 * ax25-tools - AX.25 for daemon interfaces
 * [direwolf](https://github.com/wb2osz/direwolf) - Software “soundcard” AX.25 packet modem/TNC and APRS encoder/decoder
@@ -150,12 +154,6 @@ Satellite and Geo
 * [xastir](http://xastir.org/index.php/Main_Page) - APRS Station Tracking and Reporting
 * [linpac](http://linpac.sourceforge.net/doc/manual.html) - Packet Radio Terminal with Mail Client
 
-Other
-* [Kismet](https://www.kismetwireless.net/) - Wireless sniffer and monitor
-* [Wireshark](https://www.wireshark.org/) - Network Traffic Analyzer
-* [Audacity](https://www.audacityteam.org/) - Audio Editor
-* [PAVU](https://freedesktop.org/software/pulseaudio/pavucontrol/) - PulseAudio Control
-* [SPLAT](https://www.qsl.net/kd2bd/splat.html) - RF Signal Propagation, Loss, And Terrain analysis tool for 20 MHz to 20 GHz
 
 Most of the GUI applications you will find via the **SIGpi**,**Hamradio** or other menus. Many of the command line applications are accessible via the 
 **SIGpi shell** menu. Each menu option opens up a terminal window for that application and invokes its included help info. If a command line tool does not appear in the SIGpi shell menu, not it is in located in /usr/local/bin and in PATH.
