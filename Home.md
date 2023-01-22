@@ -92,7 +92,7 @@ While tools are included for Amateur Radio, it is not this builds focus. We are 
 Total install time will take over an hour - be patient. Below is a list of software included.
 
 Device Drivers
-* [bladeRF](https://github.com/Nuand/bladeRF)
+* [bladeRF](https://github.com/Nuand/bladeRF) (coming v6.1)
 * [HackRF One](https://greatscottgadgets.com/hackrf/one/)
 * [LimeSuite](https://github.com/myriadrf/LimeSuite) 
 * [PlutoSDR](https://wiki.analog.com/university/tools/pluto)
@@ -121,7 +121,7 @@ Libraries and Decoders
 
 Applications
 * [Audacity](https://www.audacityteam.org/) - Audio Editor
-* [bettercap](https://www.bettercap.org/) wireless signal reconnaissance
+* [bettercap](https://www.bettercap.org/) wireless signal reconnaissance (coming v6.1)
 * Chrony - NTP sync
 * [CubicSDR](https://cubicsdr.com/)
 * [CygnusRFI](https://github.com/0xCoto/CygnusRFI) - Radio Frequency Interference (RFI) analysis tool
