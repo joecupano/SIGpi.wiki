@@ -89,49 +89,55 @@ While tools are included for Amateur Radio, it is not this builds focus. We are 
 
 
 ## Applications
-Total install time will take over three hours because of compile times for various components. SDRangel and its dependencies will use half of the time to compile - be patient. Below is a list of software included.
+Total install time will take over an hour - be patient. Below is a list of software included.
 
 Device Drivers
-* [RTL-SDR](https://www.rtl-sdr.com/about-rtl-sdr/) - RTL2832U & R820T2-Based
+* [bladeRF](https://github.com/Nuand/bladeRF)
 * [HackRF One](https://greatscottgadgets.com/hackrf/one/)
-* [PlutoSDR](https://wiki.analog.com/university/tools/pluto)
 * [LimeSuite](https://github.com/myriadrf/LimeSuite) 
+* [PlutoSDR](https://wiki.analog.com/university/tools/pluto)
+* [RTL-SDR](https://www.rtl-sdr.com/about-rtl-sdr/) - RTL2832U & R820T2-Based
 * [SoapySDR](https://github.com/pothosware/SoapySDR)
 * [SoapyRemote](https://github.com/pothosware/SoapyRemote)
-* SoapyRTLSDR
+* SoapyBladeRF
 * SoapyHackRF
 * SoapyPlutoSDR
-* Chrony - GPS client and NTP sync
+* SoapyRTLSDR
 
 Libraries and Decoders
 * [aptdec](https://github.com/Xerbo/aptdec) - NOAA satellite imagery decoder
 * cm256cc
 * [dab-cmdline](https://github.com/JvanKatwijk/dab-cmdline) - DABD/DAB+
-* [mbelib](https://github.com/szechyjs/mbelib) - P25 Phase 1
-* [serialDV](https://github.com/f4exb/serialDV) - Encode/Decode audio with AMBE3000 based devices (DMR, YSF, D-Star, etc)
 * [dsdcc](https://github.com/f4exb/dsdcc) - Encode/Decode Digital Voice modes (DMR, YSF, D*Star, etc) 
-* [sgp4](https://pypi.org/project/sgp4/) - Used for satellite trakcing given TLE data 
-* [rtl_433](https://github.com/merbanan/rtl_433)- Generic data receiver for UHF ISM Bands decoding popular sensors
-* [dump1090](https://github.com/antirez/dump1090) - Mode S decoder specifically designed for RTLSDR devices
-* [RadioSonde](https://github.com/rs1729/RS) - Various tools for Weather balloon telemetry
+* [hamlib](https://hamlib.github.io/) - API for controlling a myriad of radios 
+* [libbtbb](https://github.com/greatscottgadgets/libbtbb) - Bluetooth Baseband Library 
 * [libsigmf](https://github.com/deepsig/libsigmf) - Used for Signal Metadata Format - sharing of signal data 
 * [liquid-dsp](https://github.com/jgaeddert/liquid-dsp) - Digital Signal Processing (DSP) library 
-* [libbtbb](https://github.com/greatscottgadgets/libbtbb) - Bluetooth Baseband Library 
-* [hamlib](https://hamlib.github.io/) - API for controlling a myriad of radios 
+* [mbelib](https://github.com/szechyjs/mbelib) - P25 Phase 1
+* [RadioSonde](https://github.com/rs1729/RS) - Various tools for Weather balloon telemetry
+* [rtl_433](https://github.com/merbanan/rtl_433)- Generic data receiver for UHF ISM Bands decoding popular sensors
+* [serialDV](https://github.com/f4exb/serialDV) - Encode/Decode audio with AMBE3000 based devices (DMR, YSF, D-Star, etc)
+* [sgp4](https://pypi.org/project/sgp4/) - Used for satellite tracking given TLE data 
 
-SDR Applications
+Applications
+* [bettercap](https://www.bettercap.org/) wireless signal reconnaissance
+* Chrony - NTP sync
+* [dump1090](https://github.com/antirez/dump1090) - Mode S decoder specifically designed for RTLSDR devices
 * [GNURadio](https://github.com/gnuradio/gnuradio)
+* [HASviolet](https://github.com/hudsonvalleydigitalnetwork/hasviolet/wiki/HASviolet) (RPi only) LoRa communications on 33cm band (902-928 MHz)
+* [Inspectrum](https://github.com/miek/inspectrum) - Captured signal analysis
+* [Kismet](https://www.kismetwireless.net/) - wireless reconnaissance and intrusion detection
+* [NRSC5](https://github.com/theori-io/nrsc5) - HD Radio decoder
 * [SDRangel](https://github.com/f4exb/sdrangel)
 * [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus)
 * [CubicSDR](https://cubicsdr.com/)
 * [CygnusRFI](https://github.com/0xCoto/CygnusRFI) - Radio Frequency Interference (RFI) analysis tool
 
 AFSK, FSK, Packet, APRS Communications
-* libax25 - AFSK baseband audio library for AX.25 packet as used by APRS
 * ax25-apps - Command line AX.25 spps
 * ax25-tools - AX.25 for daemon interfaces
 * [direwolf](https://github.com/wb2osz/direwolf) - Software “soundcard” AX.25 packet modem/TNC and APRS encoder/decoder
-* [HASviolet](https://github.com/hudsonvalleydigitalnetwork/hasviolet/wiki/HASviolet) (RPi only) LoRa communications on 33cm band (902-928 MHz)
+* libax25 - AFSK baseband audio library for AX.25 packet as used by APRS
 
 Amateur Radio
 * [Fldigi](https://sourceforge.net/p/fldigi/wiki/Home/) - GUI app for CW, PSK, MFSK, RTTY, Hell, DominoEX, Olivia, etc 
