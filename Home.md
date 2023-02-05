@@ -204,7 +204,7 @@ DireWolf needs to be running for APRS and Packet applications to have use the AX
 
 Because a number of factors go into a successful DireWolf setup with your transceiver, configuration discussion is deferred to the [official DireWolf documentation](https://github.com/wb2osz/direwolf/tree/master/doc).
 
-### Dump1090
+### [Dump1090](https://github.com/antirez/dump1090)
 During install you will be flashed with a message that **dump1090 can be started automatically via an init-script. Otherwise, the init-script does nothing; you must run dump1090 by hand.** Answer **no** when asked to **Start dump1090 automatically?** unless you are install the **SIGpi node** and that is your intent. Dump1090 runs a light HTTP server which could conflict with some SDR gui apps with APIs.
 
 ### [Flarq](http://www.w1hkj.com/FlarqHelpFiles/)
