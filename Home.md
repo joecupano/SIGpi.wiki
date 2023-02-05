@@ -328,7 +328,7 @@ Available converters...
  -    U8 -> [F32, S16, S8]
 ```
 
-### HamLib 4.5.X Notes
+### HamLib 4.5.X
 Features enabled in RPi4 build
 ```
 ----------------------------------------------------------------------
