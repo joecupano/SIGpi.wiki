@@ -216,7 +216,7 @@ JS8Call is a derivative of the WSJT-X application, restructured and redesigned f
 Packet radio terminal used for AX.25 commuications.
 
 ### [Kismet](https://www.kismetwireless.net)
-When asked **Should Kismet be installed with suid-root helpers?** respond with **yes**
+When asked **Should Kismet be installed with suid-root helpers?** respond with default **yes**
 
 ### [SDRangel](https://github.com/f4exb/sdrangel)
 While we have built packages from source to make the install quicker, the install script also generates the [FFTW Wisdom](http://www.fftw.org/fftw-wisdom.1.html) file. This file is invoked as a startup option in the desktop icon/file for SDRangel to make the start much quicker. The cost of this is the time it takes to generate this file during install. At least 20 minutes for RPi4 it under 2 minutes for amd64 systems.
@@ -225,7 +225,7 @@ While we have built packages from source to make the install quicker, the instal
 Xastir is an application that provides geospatial mappng of APRS signals. It needs to configured to use the RF interface provided by DireWolf. You must start Direwolf in a separately terminal window before you start Xastir. Be sure to consult [Xastir online documentation](https://xastir.org/index.php/Main_Page) for more info.
 
 ### [Wireshark](https://www.wireshark.org)
-When asked **Should non-superusers be able to capture packets?**, answer **no**
+When asked **Should non-superusers be able to capture packets?**, respond with the default **no**
 
 ### WSJT-X
 Since stable arm64 and amd64 packages are available from the WSJTX team, we opted to add WSJTX back in. Reminder, WSJT-X does not like being installed with JS8CALL given their common use of wsjtx-data package.
