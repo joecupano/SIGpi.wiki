@@ -327,7 +327,7 @@ Features enabled in RPi4 build
 ```
 ----------------------------------------------------------------------
 
- Hamlib Version 4.5.3 configuration:
+ Hamlib Version 4.5.4 configuration:
 
  Prefix 	/usr/local
  Preprocessor	gcc -E 
@@ -359,7 +359,8 @@ Features enabled in RPi4 build
 ## Developer Notes
 * We are open to feature requests to enhance the SIGINT capabilities of SIGpi but only those that add reconnaissance value. We may add tools that include great capability thus remind you their use is your responsibility when it comes to compliance with laws in your locale.
 * Since 6.X where packages for current versions of software do not exist, we first try to building our own for SIGpi and when that 
-doesn't work we compile during install. 
+doesn't work we compile during install.
+* Ubuntu 22.04 desktop will show red circled X on the SIGIwiki and SIGpi icons.This is Ubuntu being secure with the desktop. Just right-click each icon and set them for **Allow Launching**
 
 ### Streaming Audio
 
