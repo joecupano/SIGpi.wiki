@@ -92,17 +92,19 @@ While tools are included for Amateur Radio, it is not this builds focus. We are 
 Total install time will take over an hour - be patient. Below is a list of software included.
 
 Device Drivers
-* [bladeRF](https://github.com/Nuand/bladeRF) (coming v6.1)
+* [bladeRF](https://github.com/Nuand/bladeRF)
 * [HackRF One](https://greatscottgadgets.com/hackrf/one/)
 * [LimeSuite](https://github.com/myriadrf/LimeSuite) 
 * [PlutoSDR](https://wiki.analog.com/university/tools/pluto)
 * [RTL-SDR](https://www.rtl-sdr.com/about-rtl-sdr/) - RTL2832U & R820T2-Based
+* [SDRPlay](https://www.sdrplay.com/products/)
 * [SoapySDR](https://github.com/pothosware/SoapySDR)
 * [SoapyRemote](https://github.com/pothosware/SoapyRemote)
 * SoapyBladeRF
 * SoapyHackRF
 * SoapyPlutoSDR
 * SoapyRTLSDR
+* SoapySDRPlay
 * [Ubertooth](https://github.com/greatscottgadgets/ubertooth) - Ubertooth support
 
 Libraries and Decoders
@@ -137,6 +139,9 @@ Applications
 * [SDRangel](https://github.com/f4exb/sdrangel)
 * [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus)
 * [SPLAT](https://www.qsl.net/kd2bd/splat.html) - RF Signal Propagation, Loss, And Terrain analysis tool for 20 MHz to 20 GHz
+* [srsRAN](https://www.srsran.com/) beta
+* [Universal Radio Hacker](https://github.com/jopohl/urh}
+
 * [Wireshark](https://www.wireshark.org/) - Network Traffic Analyzer
 
 AFSK, FSK, Packet, APRS Communications* [HASviolet](https://github.com/hudsonvalleydigitalnetwork/hasviolet/wiki/HASviolet) (RPi only) LoRa communications on 33cm band (902-928 MHz)
