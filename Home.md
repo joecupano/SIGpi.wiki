@@ -362,6 +362,11 @@ Features enabled in RPi4 build
 
 ```
 
+## Developer Notes
+* We are open to feature requests to enhance the SIGINT capabilities of SIGpi but only those that add reconnaissance value. We may add tools that include great capability thus remind you their use is your responsibility when it comes to compliance with laws in your locale.
+* Since 6.X where packages for current versions of software do not exist, we first try to building our own for SIGpi and when that 
+doesn't work we compile during install. 
+
 ## What Else
 Yes, I know there are more apps installed. There is no short-cut and must defer you to the documentation on their respective sites
 
