@@ -71,12 +71,27 @@ SIGpi install sdrpp
 ```
 
 ### Add/Remove Packages anytime
-Perhaps you forgot to add an application during your initial run of SIGpi_installer or there is a new software release available of SDRangel. SIGpi includes its own package management tool for software it supports using similar syntax distro package managers like APT (install, remove, purge, update, upgrade.)
+Perhaps you forgot to add an application during your initial run of SIGpi_installer or there is a new software release available of SDRangel. **SIGpi** includes its own application management system akin to OS package management systems like APT. The difference is sigpi manages
+applications whether they are from the distro releases or compiled from other repos such as Github. This enables you to just install the **base** system and go back and add inidividual applications. sigpi can periodically be run to check on availability of new applications and upgrade them.
+```
+ Usage:    SIGpi [ACTION] [TARGET]
 
+        ACTION  
+                 install   install TARGET application from current release
+                 remove    remove installed TARGET application
+                 purge     remove installed TARGET application and purge configs
+                 update    check to see if new TARGET application available
+                 upgrade   upgrade TARGET application to latest release
+                 shell     wrap SIGpi environment variables around a TARGET script
+
+        TARGET
+                 A SIGpi package or script
+```
 Example
 ```
 SIGpi install kismet
 ```
+
 
 ### Package Updates
 Best efforts made to update releases when significant releases (X.Y) are made available for component packages with speciall attention to popular SDR packages like SDRangel and SDR++
@@ -160,25 +175,6 @@ Other SIGINT tools
 
 Most of the GUI applications you will find via the **SIGpi**,**Hamradio** or other menus. Many of the command line applications are accessible via the **SIGpi shell** menu. Each menu option opens up a terminal window for that application and invokes its included help info. If a command line tool does not appear in the SIGpi shell menu, not it is in located in /usr/local/bin and in PATH.
 
-## SIGpi Tools
-
-### SIGpi
-**sigpi** includes its own application management system akin to OS package management systems like APT. The difference is sigpi manages
-applications whether they are from the distro releases or compiled from other repos such as Github. This enables you to just install the **base** system and go back and add inidividual applications. sigpi can periodically be run to check on availability of new applications and upgrade them.
-```
- Usage:    SIGpi [ACTION] [TARGET]
-
-        ACTION  
-                 install   install TARGET application from current release
-                 remove    remove installed TARGET application
-                 purge     remove installed TARGET application and purge configs
-                 update    check to see if new TARGET application available
-                 upgrade   upgrade TARGET application to latest release
-                 shell     wrap SIGpi environment variables around a TARGET script
-
-        TARGET
-                 A SIGpi package or script
-```
 
 ## Package Notes
 
