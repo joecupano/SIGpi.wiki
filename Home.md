@@ -205,7 +205,7 @@ SIGpi remove fldigi
 SIGpi install fldigi4120
 ```
 
-### GNUradio 
+### [GNUradio ](https://github.com/gnuradio/gnuradio)
 For amd64, GNUradio 3.10.5 is installed from the GNUradio repo. For arm64, GNUradio 3.9.8 is compiled from source during installation.
 Have yet to identify issues in building GNUradio 3.10.X for arm64. Consult the [online documentation](https://wiki.gnuradio.org/index.php/Main_Page) for usage details.
 
