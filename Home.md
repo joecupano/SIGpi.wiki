@@ -215,6 +215,9 @@ JS8Call is a derivative of the WSJT-X application, restructured and redesigned f
 ### [LinPAC](http://linpac.sourceforge.net/overview.php)
 Packet radio terminal used for AX.25 commuications.
 
+### [Kismet](https://www.kismetwireless.net)
+When asked **Should Kismet be installed with suid-root helpers?** respond with **yes**
+
 ### [SDRangel](https://github.com/f4exb/sdrangel)
 While we have built packages from source to make the install quicker, the install script also generates the [FFTW Wisdom](http://www.fftw.org/fftw-wisdom.1.html) file. This file is invoked as a startup option in the desktop icon/file for SDRangel to make the start much quicker. The cost of this is the time it takes to generate this file during install. At least 20 minutes for RPi4 it under 2 minutes for amd64 systems.
 
