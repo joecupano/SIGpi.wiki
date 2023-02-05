@@ -179,11 +179,8 @@ applications whether they are from the distro releases or compiled from other re
         TARGET
                  A SIGpi package or script
 ```
-### Streaming Audio 
-Perhaps you want to remotely connect to your SIGpi box and listen from a more comfortable location. **VNC** which is included will let you remotely see and touch but not hear audio. For audio we configure via **Preferences > PulseAudio Preferences** in the **Network Access** and **Network Server** tabs. 
-In Network Access check the first box and in Network Server check the first four boxes.
 
-## Notes for specific Applications
+## Package Notes
 
 ### [CubicSDR](https://github.com/cjcliffe/CubicSDR)
 Cross-Platform Software-Defined Radio Application. Used with SoapySDR capable devices such as RTLSDR and HackRF. 
@@ -364,6 +361,10 @@ Features enabled in RPi4 build
 * We are open to feature requests to enhance the SIGINT capabilities of SIGpi but only those that add reconnaissance value. We may add tools that include great capability thus remind you their use is your responsibility when it comes to compliance with laws in your locale.
 * Since 6.X where packages for current versions of software do not exist, we first try to building our own for SIGpi and when that 
 doesn't work we compile during install. 
+
+### Streaming Audio
+
+Perhaps you want to remotely connect to your SIGpi box and listen from a more comfortable location. VNC which is included will let you remotely see and touch but not hear audio. For audio we configure via Preferences > PulseAudio Preferences in the Network Access and Network Server tabs. In Network Access check the first box and in Network Server check the first four boxes.
 
 ## What Else
 Yes, I know there are more apps installed. There is no short-cut and must defer you to the documentation on their respective sites
