@@ -218,8 +218,9 @@ SIGpi remove fldigi
 SIGpi install fldigi4120
 ```
 
-### GNURadio 
-GNURadio 3.10.X is compiled from source during installation for both amd64 and arm64 platforms. Consult the [online documentation](https://wiki.gnuradio.org/index.php/Main_Page) for usage details.
+### GNUradio 
+For amd64, GNUradio 3.10.5 is installed from the GNUradio repo. For arm64, GNUradio 3.9.8 is compiled from source during installation.
+Have yet to identify issues in building GNUradio 3.10.X for arm64. Consult the [online documentation](https://wiki.gnuradio.org/index.php/Main_Page) for usage details.
 
 ### [JS8CALL](http://js8call.com/)
 JS8Call is a derivative of the WSJT-X application, restructured and redesigned for message passing using a custom FT8 modulation called JS8. It is not supported by nor endorsed by the WSJT-X development group. Note that WSJT-X conflicts with JS8CALL given both use wsjtx-data package. It's installation will conflict with the WSJT-X application.
