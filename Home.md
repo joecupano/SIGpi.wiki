@@ -84,7 +84,7 @@ Best efforts made to update releases when significant releases (X.Y) are made av
 ### Multi-Architecture
 Though our first priority of support platforms is the **Raspberry Pi4 4GB RAM** running **Raspberry Pi OS Full (64-bit)**, this build will install and run on **Ubuntu 22.04 LTS** (amd64 and aarch64)
 
-### Amateur Radio is nice but we are SIGINT FOCUSED
+### Amateur Radio
 While tools are included for Amateur Radio, it is not this builds focus. We are focused on the ability to detect and decipher the range of RF signals around us from consumer IoT to critical infrastructure for educational purposes and provide tools to assist those with spectrum planning responsibiity to better visualize spectrum utilization around them.
 
 
