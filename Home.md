@@ -225,7 +225,7 @@ While we have built packages from source to make the install quicker, the instal
 Xastir is an application that provides geospatial mappng of APRS signals. It needs to configured to use the RF interface provided by DireWolf. You must start Direwolf in a separately terminal window before you start Xastir. Be sure to consult [Xastir online documentation](https://xastir.org/index.php/Main_Page) for more info.
 
 ### [Wireshark](https://www.wireshark.org)
-When asked when non-superusers should be support, asnwer **no**
+When asked **Should non-superusers be able to capture packets? **, answer **no**
 
 ### WSJT-X
 Since stable arm64 and amd64 packages are available from the WSJTX team, we opted to add WSJTX back in. Reminder, WSJT-X does not like being installed with JS8CALL given their common use of wsjtx-data package.
