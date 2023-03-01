@@ -146,6 +146,7 @@ SDR Applications
 * [GNURadio](https://github.com/gnuradio/gnuradio)
 * [SDRangel](https://github.com/f4exb/sdrangel)
 * [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus)
+* [SigDigger](https://github.com/BatchDrake/SigDigger)
 * [rtl_433](https://github.com/merbanan/rtl_433)- Generic data receiver for UHF ISM Bands decoding popular sensors
 
 Amateur Radio Applications
