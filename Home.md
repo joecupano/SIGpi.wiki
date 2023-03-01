@@ -101,6 +101,8 @@ SIGpi Node install gives the option to run RTL_TCP, SoapySDR, or SDRangel-server
 ./SIGpi_installer.sh node
 ```
 
+During installation you will have the option to run either RTL-TCP, SDRangel Server, or SoapySDR server on startup or choose not to start 
+any of them. 
 
 ## Packages
 Total install time will take over an hour - be patient. Below is a list of software included.
