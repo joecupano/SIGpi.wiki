@@ -7,43 +7,10 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis o
 - **Raspberry Pi4 4GB RAM** or **Raspberry Pi 400** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
 - **Ubuntu 22.04 LTS** on arm64 and amd64
 
-A headless server only install (Node Install) can be performed on **Raspberry Pi3 B+** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
+A headless server only install aka **Node Install** can be performed on **Raspberry Pi3 B+** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
 
-
-## Installation
-
-- Login as pi or sudo user on supported platform
-- Update and install pre-requisite packages to install SIGpi
-
-```
-sudo apt update && sudo apt upgrade
-sudo apt-get install -y build-essential cmake git
-```
-
-- From your home directory, create a directory called SIG and switch into it
-
-```
-mkdir ~/SIG && cd ~/SIG
-```
-
-- Clone the SIGpi repo
-
-```
-git clone https://github.com/joecupano/SIGpi.git
-```
-
-- Change into the new SIGpi directory and run **SIGpi_installer.sh**  (Node install run **SIGpi_installer.sh node** )
-
-
-```
-cd SIGpi
-./SIGpi_installer.sh
-```
 
 ## Features
-
-### Headless Servers (Node Install)
-This is for headless SDR servers requiring no desktop. This will install RTLTCP, SoapySDRServer, and SDRangelsrv
 
 ### Upgrade with modules, not fresh images
 SIGpi includes it's own package manager to update applications to their latest releases using familiar syntax from package management systems
@@ -97,6 +64,42 @@ Though our first priority of support platforms is the **Raspberry Pi4 4GB RAM** 
 
 ### Amateur Radio
 While tools are included for Amateur Radio, it is not this builds focus. We are focused on the ability to detect and decipher the range of RF signals around us from consumer IoT to critical infrastructure for educational purposes and provide tools to assist those with spectrum planning responsibiity to better visualize spectrum utilization around them.
+
+
+## Installation
+
+- Login as pi or sudo user on supported platform
+- Update and install pre-requisite packages to install SIGpi
+- From your home directory, create a directory called SIG and switch into it
+- Clone the SIGpi repo 
+- Change directory into SIGpi
+
+```
+sudo apt update && sudo apt upgrade
+sudo apt-get install -y build-essential cmake git
+cd ~
+mkdir ~/SIG && cd ~/SIG
+git clone https://github.com/joecupano/SIGpi.git
+cd SIGpi
+```
+
+### Full Installation
+
+This is the full desktop installation. Run the following command:
+
+```
+./SIGpi_installer.sh
+```
+
+### Node Installation
+
+A node is an SDR connected to a headless server running software accessed/managed by command line or a network accessible
+API interface. **Node Install** can be performed on **Raspberry Pi3/4 B+** with 32GB microSD card running **Raspberry Pi OS LiteFull (64-bit)**
+SIGpi Node install gives the option to run RTL_TCP, SoapySDR, or SDRangel-server on startup. Run the following command to create a node
+
+```
+./SIGpi_installer.sh node
+```
 
 
 ## Packages
