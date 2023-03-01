@@ -7,7 +7,7 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis o
 - **Raspberry Pi4 4GB RAM** or **Raspberry Pi 400** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
 - **Ubuntu 22.04 LTS** on arm64 and amd64
 
-A headless server only install aka **Node Install** can be performed on **Raspberry Pi3 B+** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
+A headless server aka **Node Install** can be built on a minimum of a **Raspberry Pi3 B+** with 32GB microSD card running **Raspberry Pi OS Lite (64-bit)** or **Ubuntu 22.04 LTS Server**
 
 
 ## Features
@@ -59,6 +59,9 @@ Example
 SIGpi install kismet
 ```
 
+### Package Updates
+Best efforts made to update releases when significant releases (X.Y) are made available for component packages with speciall attention to popular SDR packages like SDRangel and SDR++
+
 ### Multi-Architecture
 Though our first priority of support platforms is the **Raspberry Pi4 4GB RAM** running **Raspberry Pi OS Full (64-bit)**, this build will install and run on **Ubuntu 22.04 LTS** (amd64 and aarch64)
 
@@ -103,6 +106,11 @@ SIGpi Node install gives the option to run RTL_TCP, SoapySDR, or SDRangel-server
 
 During installation you will have the option to run either RTL-TCP, SDRangel Server, or SoapySDR server on startup or choose not to start 
 any of them. 
+
+
+## Release Notes
+* [over here](RELEASE_NOTES.md)
+
 
 ## Packages
 Total install time will take over an hour - be patient. Below is a list of software included.
@@ -361,6 +369,39 @@ Features enabled in RPi4 build
 -----------------------------------------------------------------------
 
 ```
+
+
+## APRS and Packet using a VHF/UHF Transceiver
+SDRangel and other SDR applications have the capability to decode APRS and Packet Radio signals and transmit at given TX capable supported and attached devices. If you have an Amateur Radio license and aspire to operate serious distance including satellites then you will need VHF/UHF transceiver capable of 5 watts for the latter interfacing to the transceiver through audio and radio control via Hamlib.
+
+In the past dedicated hardware known as TNCs (terminal node controllers) was used between a computer and transceiver. But the signals themselves are audio so TNCs were replaced with software and soundcards connected to the transceiver. For this build DireWolf is the software replacing the TNC and AX.25 software providing the data-link layer above it that provides sockets to it.
+
+If you are planning to operate APRS and Packet Radio with a transceiver then configuring DireWolf and AX.25 is necessary. Otherwise you can skip the subsections. 
+
+
+### AX.25
+If you intend to transmit, you will need to edit **axports** and change to your licensed Amateur Radio callsign
+
+```
+sudo nano /etc/ax25/axports
+```
+
+- Change **N0CALL** to your callsign followed by a hyphen and a number 1 to 15. (For Example  N0CALL-3)
+
+```
+# /etc/ax25/axports
+#
+# The format of this file is:
+#
+# name callsign speed paclen window description
+#
+ax0     N0CALL-3      1200    255     4       APRS / Packet
+#1      OH2BNS-1      1200    255     2       144.675 MHz (1200  bps)
+#2      OH2BNS-9      38400   255     7       TNOS/Linux  (38400 bps)
+```
+
+- Save and exit
+
 
 ## Developer Notes
 * We are open to feature requests to enhance the SIGINT capabilities of SIGpi but only those that add reconnaissance value. We may add tools that include great capability thus remind you their use is your responsibility when it comes to compliance with laws in your locale.
