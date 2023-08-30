@@ -16,13 +16,14 @@ A headless server aka **Node Install** can be built on a minimum of a **Raspberr
 SIGpi includes it's own package manager to update applications to their latest releases using familiar syntax from package management systems
 
 ```
-Usage: sigpi [ACTION] [TARGET]
+Usage: SIGpi [ACTION] [TARGET]
           ACTION  
                  install   install TARGET from current release
                  remove    remove installed TARGET
                  purge     remove installed TARGET and purge configs
                  update    check to see if new TARGET available
                  upgrade   upgrade TARGET to latest release
+                 build     compile TARGET from source
 
           TARGET
                  A SIGpi package
@@ -38,8 +39,8 @@ SIGpi install sdrpp
 ```
 
 ### Add/Remove Packages anytime
-Perhaps you forgot to add an application during your initial run of SIGpi_installer or there is a new software release available of SDRangel. **SIGpi** includes its own application management system akin to OS package management systems like APT. The difference is sigpi manages
-applications whether they are from the distro releases or compiled from other repos such as Github. This enables you to just install the **base** system and go back and add inidividual applications. sigpi can periodically be run to check on availability of new applications and upgrade them.
+Perhaps you forgot to add an application during your initial run of SIGpi_installer or there is a new software release available of SDRangel. **SIGpi** includes its own application management system akin to OS package management systems like APT. The difference is SIGpi manages
+applications whether they are from the distro releases or compiled from other repos such as Github. This enables you to just install the **base** system and go back and add individual applications. SIGpi can periodically be run to check on availability of new applications and upgrade them.
 ```
  Usage:    SIGpi [ACTION] [TARGET]
 
@@ -61,6 +62,25 @@ SIGpi install kismet
 
 ### Package Updates
 Best efforts made to update releases when significant releases (X.Y) are made available for component packages with speciall attention to popular SDR packages like SDRangel and SDR++
+
+
+### SIGpi Build
+
+Users skilled at compiling applications have the option of building some packages from source. If you already
+installed the application you need to remove it first. For example:
+
+```
+SIGpi purge [PACKAGE]
+SIGpi build [PACKAGE]
+```
+The build option will clone the source code into a new directory under /home/pi/SIG/source and build a Debian package (.deb) 
+in the build directory within that cloned directory. From there you can install the Debian pacakge
+
+```
+sudo dpkg -i <PACKAGE>
+```
+
+Recommend moving the new Debian package into /home/SIG/SIGpi/debs
 
 ### Multi-Architecture
 Supported platforms include
