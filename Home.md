@@ -5,7 +5,7 @@
 SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis on capabilities in the VHF, UHF, and SHF spectrum. For completeness, HF spectrum related software is included for optional install. This (bash) shell script builds SIGINT tools on the following platforms:
 
 - **Raspberry Pi4 4GB RAM** or **Raspberry Pi 400** with 32GB microSD card running **Raspberry Pi OS Full (64-bit)**
-- **Ubuntu 22.04 LTS** on arm64 and amd64
+- **Ubuntu 22.04 LTS** on arm64 or amd64
 
 A headless server aka **Node Install** can be built on a minimum of a **Raspberry Pi3 B+** with 32GB microSD card running **Raspberry Pi OS Lite (64-bit)** or **Ubuntu 22.04 LTS Server**
 
@@ -63,7 +63,9 @@ SIGpi install kismet
 Best efforts made to update releases when significant releases (X.Y) are made available for component packages with speciall attention to popular SDR packages like SDRangel and SDR++
 
 ### Multi-Architecture
-Though our first priority of support platforms is the **Raspberry Pi4 4GB RAM** running **Raspberry Pi OS Full (64-bit)**, this build will install and run on **Ubuntu 22.04 LTS** (amd64 and aarch64)
+Supported platforms include
+- **Raspberry Pi4 4GB RAM** running **Raspberry Pi OS Full (64-bit)** or **Ubuntu 22.04 LTS** 
+- **Ubuntu 22.04 LTS** on amd64 or aarch64 platforms
 
 ### Amateur Radio
 While tools are included for Amateur Radio, it is not this builds focus. We are focused on the ability to detect and decipher the range of RF signals around us from consumer IoT to critical infrastructure for educational purposes and provide tools to assist those with spectrum planning responsibiity to better visualize spectrum utilization around them.
@@ -107,6 +109,13 @@ SIGpi Node install gives the option to run RTL_TCP, SoapySDR, or SDRangel-server
 During installation you will have the option to run either RTL-TCP, SDRangel Server, or SoapySDR server on startup or choose not to start 
 any of them. 
 
+### Base Installation
+
+This is a minimal desktop installation that includes RTLSDR and HackRF support and command line tools. No SDR GUI apps.
+
+```
+./SIGpi_installer.sh base
+```
 
 ## Release Notes
 * [over here](RELEASE_NOTES.md)
@@ -180,10 +189,11 @@ Other SIGINT tools
 * [NRSC5](https://github.com/theori-io/nrsc5) - HD Radio decoder
 * [SPLAT](https://www.qsl.net/kd2bd/splat.html) - RF Signal Propagation, Loss, And Terrain analysis tool for 20 MHz to 20 GHz
 * [srsRAN](https://www.srsran.com/) beta
-* [Universal Radio Hacker](https://github.com/jopohl/urh}
+* [Universal Radio Hacker](https://github.com/jopohl/urh)
 * [Wireshark](https://www.wireshark.org/) - Network Traffic Analyzer
 
-Most of the GUI applications you will find via the **SIGpi**,**Hamradio** or other menus. Many of the command line applications are accessible via the **SIGpi shell** menu. Each menu option opens up a terminal window for that application and invokes its included help info. If a command line tool does not appear in the SIGpi shell menu, not it is in located in /usr/local/bin and in PATH.
+For Raspberry Pi OS, most of the GUI applications you will find via the **SIGpi**,**Hamradio** or other menus. Many of the command line applications are accessible via the **SIGpi shell** menu. Each menu option opens up a terminal window for that application and invokes its included help info. If a command line tool does not appear in the SIGpi shell menu, not it is in located in /usr/local/bin and in PATH.
+For Ubuntu, all apps will be available via Applications icon
 
 
 ## Package Notes
@@ -404,10 +414,23 @@ ax0     N0CALL-3      1200    255     4       APRS / Packet
 
 
 ## Developer Notes
+
+### Debian Builds
+To speed up installation, begining in SIGpi 6.X we started building our own aarch64 and amd64 Debian packages where no official ones were available.
+We began this with SDRangel for aarch64 (RPi) and have been slowly add packages alogn the way. The debian packages can be found in **~/SIG/SIGpi/debs**. They are built to be SIGpi independend so as long as your particualr build has the dependencies installed, thes package should install normally with **sudo dpkg-i <package-name>**. In fact the debian packages are built within SIGpi with the following as an exmaple
+
+```
+SIGpi build sdrangel
+```
+
+What happens is SDRangel git repo is cloned into **~/SIG/source** compiled into **~/SIG/source/<package>/build**
+The debian package is created there using [checkinstall ](https://help.ubuntu.com/community/CheckInstall)
+
 * We are open to feature requests to enhance the SIGINT capabilities of SIGpi but only those that add reconnaissance value. We may add tools that include great capability thus remind you their use is your responsibility when it comes to compliance with laws in your locale.
-* Since 6.X where packages for current versions of software do not exist, we first try to building our own for SIGpi and when that 
-doesn't work we compile during install.
-* Ubuntu 22.04 desktop will show red circled X on the SIGIwiki and SIGpi icons.This is Ubuntu being secure with the desktop. Just right-click each icon and set them for **Allow Launching**
+
+### Desktop Environments
+For the Raspberry Pi OS desktop environment, we have tried to curate the GUI and command line applications into menus and submenus. Where an application
+appears missing you should be able to run from the terminal windows as pi user. For Ubuntu 22.04 som apps have been added as favorites yet all will be available via the Applications icon on the lower left. Also for Ubuntu 22.04 desktop, the SIGIwiki and SIGpi icons will show red circled X on them. This is Ubuntu being secure with the desktop. Just right-click each icon and set them for **Allow Launching**
 
 ### Streaming Audio
 
