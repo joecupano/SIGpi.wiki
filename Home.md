@@ -436,7 +436,7 @@ ax0     N0CALL-3      1200    255     4       APRS / Packet
 ### Debian Packages
 To speed up installation, beginning in SIGpi 6.X we started building our own aarch64 and amd64 Debian packages for select software when the latest packages are not available from Ubuntu or Raspberry Pi OS.
 
-We began with SDRangel for aarch64 (RPi) and slowly adding packages alopng the was. The debian packages we install can be found in **~/SIG/SIGpi/debs**. They are built to be SIGpi independent so as long as your particualr build has the dependencies installed, these packages should install normally with **sudo dpkg-i <package-name>**. 
+We began with SDRangel for aarch64 (RPi) and slowly adding packages alopng the was. The debian packages we install can be found in **~/SIG/SIGpi/debs**. They are built to be SIGpi independent so as long as your particualr build has the dependencies installed, these packages should install normally with **sudo dpkg -i <package-name>**. 
 
 For SDR software we only compile the packages to support RTL-SDR, HackRF, PlutoSDR, LimeSuite and SDRplay. For other SDR you can recompile - see next section.
 
