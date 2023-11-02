@@ -440,7 +440,7 @@ We began with SDRangel for aarch64 (RPi) and slowly adding packages alopng the w
 
 For SDR software we only compile the packages to support RTL-SDR, HackRF, PlutoSDR, LimeSuite and SDRplay. For other SDR you can recompile - see next section.
 
-## Building and/or Installing Packeges
+### Building and/or Installing Packeges
 If our packages do not support your SDR device, you can install SDR drivers per your device's instructions and comile a new version. Using SDRangel as an example you would first remove SDRangel if already installed and then compile and install a new SDRangel build as follows:
 
 ```
