@@ -23,7 +23,8 @@ Usage: SIGpi [ACTION] [TARGET]
                  purge     remove installed TARGET and purge configs
                  update    check to see if new TARGET available
                  upgrade   upgrade TARGET to latest release
-                 build     compile TARGET from source
+                 build     compile TARGET from source and install
+                 package   compile TARGET from source and create Debian package
 
           TARGET
                  A SIGpi package
@@ -60,31 +61,28 @@ Example
 SIGpi install kismet
 ```
 
-### Package Updates
-Best efforts made to update releases when significant releases (X.Y) are made available for component packages with speciall attention to popular SDR packages like SDRangel and SDR++
+### Frequent Updates
+Best efforts made to update releases when significant releases (X.Y) are made available for component packages with special attention to popular SDR packages like SDRangel and SDR++ and made available as Debian packages.
 
 
 ### SIGpi Build
 
-Users skilled at compiling applications have the option of building some packages from source. If you already
+Users skilled at compiling applications have the option of buildingand installing some packages from source. If you already
 installed the application you need to remove it first. For example:
 
 ```
 SIGpi purge [PACKAGE]
 SIGpi build [PACKAGE]
 ```
-The build option will clone the source code into a new directory under /home/pi/SIG/source and build a Debian package (.deb) 
-in the build directory within that cloned directory. From there you can install the Debian pacakge
+The build option will clone the source code into a new directory under /home/pi/SIG/source and build a Debian package (.deb) in the build directory within that cloned directory. From there you can install the Debian pacakge
 
 ```
 sudo dpkg -i <PACKAGE>
 ```
 
-Recommend moving the new Debian package into /home/SIG/SIGpi/debs
-
 ### Multi-Architecture
 Supported platforms include
-- **Raspberry Pi4 4GB RAM** running **Raspberry Pi OS Full (64-bit)** or **Ubuntu 22.04 LTS** 
+- **Raspberry Pi4 4GB RAM** running **Raspberry Pi OS Full Bullseye (64-bit)** or **Ubuntu 22.04 LTS** 
 - **Ubuntu 22.04 LTS** on amd64 or aarch64 platforms
 
 ### Amateur Radio
@@ -435,18 +433,31 @@ ax0     N0CALL-3      1200    255     4       APRS / Packet
 
 ## Developer Notes
 
-### Debian Builds
-To speed up installation, begining in SIGpi 6.X we started building our own aarch64 and amd64 Debian packages where no official ones were available.
-We began this with SDRangel for aarch64 (RPi) and have been slowly add packages alogn the way. The debian packages can be found in **~/SIG/SIGpi/debs**. They are built to be SIGpi independend so as long as your particualr build has the dependencies installed, thes package should install normally with **sudo dpkg-i <package-name>**. In fact the debian packages are built within SIGpi with the following as an exmaple
+### Debian Packages
+To speed up installation, beginning in SIGpi 6.X we started building our own aarch64 and amd64 Debian packages for select software when the latest packages are not available from Ubuntu or Raspberry Pi OS.
+
+We began with SDRangel for aarch64 (RPi) and slowly adding packages alopng the was. The debian packages we install can be found in **~/SIG/SIGpi/debs**. They are built to be SIGpi independent so as long as your particualr build has the dependencies installed, these packages should install normally with **sudo dpkg-i <package-name>**. 
+
+For SDR software we only compile the packages to support RTL-SDR, HackRF, PlutoSDR, LimeSuite and SDRplay. For other SDR you can recompile - see next section.
+
+## Building and/or Installing Packeges
+If our packages do not support your SDR device, you can install SDR drivers per your device's instructions and comile a new version. Using SDRangel as an example you would first remove SDRangel if already installed and then compile and install a new SDRangel build as follows:
 
 ```
+SIGpi remove sdrangel
 SIGpi build sdrangel
 ```
 
-What happens is SDRangel git repo is cloned into **~/SIG/source** compiled into **~/SIG/source/<package>/build**
-The debian package is created there using [checkinstall ](https://help.ubuntu.com/community/CheckInstall)
+For **build** what happens is SDRangel git repo is cloned into **~/SIG/source** then compiled into **~/SIG/source/<package>/build**. The debian package is created there using [checkinstall ](https://help.ubuntu.com/community/CheckInstall) and installed. A copy of the Debian package is then made available in **~/SIG/SIGpi/debs**. 
 
-* We are open to feature requests to enhance the SIGINT capabilities of SIGpi but only those that add reconnaissance value. We may add tools that include great capability thus remind you their use is your responsibility when it comes to compliance with laws in your locale.
+If you just wanted to create a Debian package of SDRangel and not install it, the second command would instead be:
+
+```
+SIGpi package sdrangel
+```
+
+For **package** git repo is cloned into **~/SIG/source** then compiled into **~/SIG/source/<package>/build**. The debian package is created there using [checkinstall ](https://help.ubuntu.com/community/CheckInstall) copied to **~/SIG/SIGpi/debs**. 
+
 
 ### Desktop Environments
 For the Raspberry Pi OS desktop environment, we have tried to curate the GUI and command line applications into menus and submenus. Where an application
