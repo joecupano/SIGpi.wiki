@@ -2,10 +2,13 @@
 
 ## Introduction
 
-SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with capabilities in the HF, VHF, UHF, and SHF spectrum. It includes a framework for simple installation and management of popular SIGINT appliucations and devices made mostly from bash scripts building/installing SIGINT tools on the following platforms:
+SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with capabilities in the HF, VHF, UHF, and SHF spectrum. It includes a framework for simple installation and management of popular SIGINT applications and devices building/installing SIGINT tools on the following platforms:
 
-- **Raspberry Pi4 4GB RAM** or **Raspberry Pi 400** with 32GB microSD card running **Raspberry Pi OS "Bullseye" or "Bookworm" Full (64-bit)**
-- ARM64 or AMD64 platforms with 4GB RAM and 32GB storage minimum runniing **Ubuntu 22.04 LTS**
+ARM64
+- **Raspberry Pi3/4 4GB RAM** or **Raspberry Pi 400** with 32GB microSD card running **Raspberry Pi OS "Bookworm" Full (64-bit)**
+
+AMD64
+-4GB RAM and 32GB storage running **Ubuntu 22.04 LTS**
 
 ## Release Notes
 * [over here](RELEASE_NOTES.md)
@@ -13,7 +16,6 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with capabiliti
 ## Quick Setup
 
 - Login as pi or sudo user on supported platform
-- Update and install pre-requisite packages to install SIGpi
 - From your home directory, create a directory called SIG and switch into it
 - Clone the SIGpi repo 
 - Change directory into SIGpi
@@ -59,7 +61,7 @@ Go back and list again to install other packages of interest
 An SDR connected to a headless server running software accessed/managed by command line or a network accessible
 API interface us the following hardware as minimum:
 
-- **Raspberry Pi3 B+** with 32GB microSD card running **Raspberry Pi OS "Bullseye" or "Bookworm" Lite (64-bit)**
+- **Raspberry Pi3 B+** with 32GB microSD card running **Raspberry Pi OS "Bookworm" Lite (64-bit)**
 
 Server install gives the option to run RTL_TCP, SoapySDR, or SDRangel-server on startup. Run the following command to create a server
 
@@ -72,21 +74,21 @@ During setup you will have the option to run either RTL-TCP, SDRangel Server, or
 ## SIGpi Package and Build Options
 
 While SIGpi is focused on simplifying the installation and removal of applications, we've included the ability
-to download the source and build the latest versions of some application. Additionaly, we've included the ability to build and create a Debian package without installing. 
+to download the source and build the latest versions of some application. Additionally, we've included the ability to build and create a Debian package without installing. 
 
 ### To build and install an application
 
 ```
 SIGpi build [PACKAGE]
 ```
-The build option will clone the source code into a new directory under /home/pi/SIG/source, build the application, and install it.
+The build option will clone the source code into a new directory under ~/SIG/source, build the application, and install it.
 
 ### To build and create a Debian package without installation
 
 ```
 SIGpi package [PACKAGE]
 ```
-The package option will clone the source code into a new directory under /home/pi/SIG/source and build a Debian package (.deb) in the build directory within that cloned directory. It will then move the created Debian package to /hoe/pi/SIG/SIGpi/debs. From that location you can install the Debian package.
+The package option will clone the source code into a new directory under ~/SIG/source and build a Debian package (.deb) in the build directory within that cloned directory. It will then move the created Debian package to ~/SIG/SIGpi/debs. From that location you can install the Debian package.
 
 ```
 sudo dpkg -i <PACKAGE>
