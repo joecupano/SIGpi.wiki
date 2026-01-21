@@ -70,8 +70,6 @@ SIGpi remove <package>
 SIGpi purge <package>
 ```
 
-## Update Packages
-
 Periodically new applications will be added to SIGpiand notifications sent to those watching the repo.
 To add applcations available for install into your SIGpi instance simple run run the following from within your /home/pi/SIG/SIGpi directory
 
@@ -102,26 +100,30 @@ SIGpi includes a headless server option. From a fresh OS istall run the followin
 ./SIGpi setup server
 ```
 
-During setup you will have the option to run either RTL-TCP, SDRangel Server, or SoapySDR server on startup or choose not to start any of them. After setup system will reboot.
+During setup you will have the option to run either **RTL-TCP, SDRangel Server, or SoapySDR server** on startup or choose not to start any of them. After setup system will reboot.
 
 ## Developers
 
 While SIGpi is focused on simplifying the installation and removal of applications, we've included the ability
 to download the source and build or createthe latest versions of some packages. Additionally, we've included the ability to build and create a Debian package without installing. 
 
-### To build and install an application
+### Build an Application
+
+The build option will clone the source code into a new directory under **~/SIG/source**, build the application, and install it. Know that you will not be able to remove or purge packages you have built using the SIGpi script.
 
 ```
 SIGpi build [PACKAGE]
 ```
-The build option will clone the source code into a new directory under ~/SIG/source, build the application, and install it. Know that you will not be able to remove or purge packages you have built using the SIGpi script.
 
-### To Create a Debian package without installation
+### Create a Debian package
+
+The package option will clone the source code into a new directory under **~/SIG/source** and build a Debian package (.deb) in the build directory within that cloned directory. It will then move the created Debian package to **~/SIG/SIGpi/debs**. 
 
 ```
 SIGpi package [PACKAGE]
 ```
-The package option will clone the source code into a new directory under ~/SIG/source and build a Debian package (.deb) in the build directory within that cloned directory. It will then move the created Debian package to ~/SIG/SIGpi/debs. From that location you can install the Debian package. 
+
+From that location you can install the Debian package. 
 
 ```
 sudo dpkg -i <PACKAGE>
@@ -133,11 +135,10 @@ Know if the application is already installed, you need to purge it first. Remind
 ### Debian Packages
 To speed up installation, beginning in SIGpi 6.X we started building our own aarch64 and amd64 Debian packages for when the latest packages are not available from Ubuntu or Raspberry Pi OS.
 
-We began with SDRangel for aarch64 (RPi) and slowly adding packages along the way. The debian packages we install can be found in **~/SIG/SIGpi/debs**. They are built to be SIGpi independent so as long as your particualr build has the dependencies installed, these packages should install normally with **sudo dpkg -i <package-name>** on that system.
+We began with SDRangel for aarch64 (RPi) and slowly adding packages along the way. The debian packages we install can be found in **~/SIG/SIGpi/debs**. They are built to be SIGpi independent so as long as your particualr build has the dependencies installed, these packages should install normally with **sudo dpkg -i <package-name>** on your preferred system.
 
 ## Desktop Environments
-For the Raspberry Pi OS desktop environment, we have tried to curate the GUI and command line applications into menus and submenus. Where an application
-appears missing you should be able to run from the terminal windows as pi user. For Ubuntu 22.04 som apps have been added as favorites yet all will be available via the Applications icon on the lower left. Also for Ubuntu 22.04 desktop, the SIGIwiki and SIGpi icons will show red circled X on them. This is Ubuntu being secure with the desktop. Just right-click each icon and set them for **Allow Launching**
+For the Raspberry Pi OS desktop environment, we have tried to curate the GUI and command line applications into menus and submenus. Where an application appears missing you should be able to run from the terminal windows as pi user. For Ubuntu 22.04 som apps have been added as favorites yet all will be available via the Applications icon on the lower left. Also for Ubuntu 22.04 desktop, the SIGIwiki and SIGpi icons will show red circled X on them. This is Ubuntu being secure with the desktop. Just right-click each icon and set them for **Allow Launching**
 
 ### Streaming Audio
 Perhaps you want to remotely connect to your SIGpi box and listen from a more comfortable location. VNC which is included will let you remotely see and touch but not hear audio. For audio we configure via **Preferences > PulseAudio Preferences** in the Network Access and Network Server tabs. In Network Access check the first box and in Network Server check the first four boxes.
