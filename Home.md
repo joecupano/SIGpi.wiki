@@ -13,7 +13,7 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with capabiliti
 ## Release Notes
 * [over here](RELEASE_NOTES.md)
 
-## Quick Setup
+## Setup
 
 - Login as pi or sudo user on supported platform
 - From your home directory, create a directory called SIG and switch into it
@@ -35,9 +35,14 @@ Run the following command from $HOME/SIG/SIGpi to install the framework and pack
 ./SIGpi setup standard
 ```
 
-After setup system will reboot.
+## Adding Devices
 
-### Add a Package
+Once started you will be given a menu of devices you can choose to install with RTLSDR and HackRF selected
+as default. Select the additional devices you woulk like to install and then click OK. For the next 15 to 20 minutes you will see messages scroll by as the SIGpi platform components are installed
+
+After setup the system will reboot.
+
+## Adding Packages
 
 Once setup, you can list the inventory of packages SIGpi includes as well as those already installed
 with the following command (note that ./ is no longer required for thr SIGpi command after setup)
@@ -46,7 +51,7 @@ with the following command (note that ./ is no longer required for thr SIGpi com
 SIGpi list library
 ```
 
-An asterisk in the INSTALLED column indicates that package is already installed while those withou asterisks 
+An asterisk in the INSTALLED column indicates that package is already installed while those without asterisks 
 have not been installed. For example, you will see SDRangel has not been installed. You can do so with the following command.
 
 ```
@@ -55,51 +60,18 @@ SIGpi install sdrangel
 
 Go back and list again to install other packages of interest
 
+## Managing Packages
 
-## Server Setup
-
-An SDR connected to a headless server running software accessed/managed by command line or a network accessible
-API interface us the following hardware as minimum:
-
-- **Raspberry Pi3 B+** with 32GB microSD card running **Raspberry Pi OS "Bookworm" Lite (64-bit)**
-
-Server install gives the option to run RTL_TCP, SoapySDR, or SDRangel-server on startup. Run the following command to create a server
+Packages can be installed, removed and purged using the following commands respectively
 
 ```
-./SIGpi setup server
+SIGpi install <package>
+SIGpi remove <package>
+SIGpi purge <package>
 ```
 
-During setup you will have the option to run either RTL-TCP, SDRangel Server, or SoapySDR server on startup or choose not to start any of them. After setup system will reboot.
+## Update Packages
 
-## SIGpi Package and Build Options
-
-While SIGpi is focused on simplifying the installation and removal of applications, we've included the ability
-to download the source and build the latest versions of some application. Additionally, we've included the ability to build and create a Debian package without installing. 
-
-### To build and install an application
-
-```
-SIGpi build [PACKAGE]
-```
-The build option will clone the source code into a new directory under ~/SIG/source, build the application, and install it.
-
-### To build and create a Debian package without installation
-
-```
-SIGpi package [PACKAGE]
-```
-The package option will clone the source code into a new directory under ~/SIG/source and build a Debian package (.deb) in the build directory within that cloned directory. It will then move the created Debian package to ~/SIG/SIGpi/debs. From that location you can install the Debian package.
-
-```
-sudo dpkg -i <PACKAGE>
-```
-Know if the application is already installed, you need to purge it first
-
-```
-SIGpi purge [PACKAGE]
-```
-
-## New Applications
 Periodically new applications will be added to SIGpiand notifications sent to those watching the repo.
 To add applcations available for install into your SIGpi instance simple run run the following from within your /home/pi/SIG/SIGpi directory
 
@@ -112,86 +84,58 @@ You will see the new applications as available running the list library command
 ```
 SIGpi list library
 ```
-
-## Overview of Commands
-
-Typing SIGpi by itself will give you the list of commands available.
-
-SIGpi includes it's own package management platform to update applications to their latest releases using familiar syntax from package management systems. Here is an overview of available commands.
-
-```
-  Usage:  SIGpi [ACTION] [TARGET]
-
-       ACTION
-  
-          install                install TARGET from current release
-          remove                 remove installed TARGET
-          purge                  remove installed TARGET and purge configs
-          build                  compile and install TARGET (option may not be available)
-          update                 check for update of TARGET
-          upgrade                upgrade TARGET to latest release
-
-       TARGET
-
-          A SIGpi package
-                 
-
-  Usage:  SIGpi [ACTION]
-
-       ACTION
-
-          SIGpi setup standard   First time setup for desktop
-          SIGpi setup server     First time setup for server
-          SIGpi list packages    List all packages included with SIGpi
-          SIGpi list installed   List installed SIGpi packages
-          SIGpi list library     List all packages included with SIGpi with installed ones marked with an *
-          SIGpi shell            provide SIGpi env variables around a TARGET
-```
-
 You can update packages in your existing SIGpi install. For example, Is there a  **SDRangel** update. If so install it:
 
 ```
 SIGpi update sdrangel
 
-Update 7.17.4 is available
+Update 7.22.123 is available
 
 SIGpi upgrade sdrangel
 ```
 
-You can add/remove Packages anytime
+## Server-only Setup
+
+SIGpi includes a headless server option. From a fresh OS istall run the following command to create a server
 
 ```
-SIGpi install audacity
-SIGpi remove audacity
+./SIGpi setup server
 ```
 
+During setup you will have the option to run either RTL-TCP, SDRangel Server, or SoapySDR server on startup or choose not to start any of them. After setup system will reboot.
+
+## Developers
+
+While SIGpi is focused on simplifying the installation and removal of applications, we've included the ability
+to download the source and build or createthe latest versions of some packages. Additionally, we've included the ability to build and create a Debian package without installing. 
+
+### To build and install an application
+
+```
+SIGpi build [PACKAGE]
+```
+The build option will clone the source code into a new directory under ~/SIG/source, build the application, and install it. Know that you will not be able to remove or purge packages you have built using the SIGpi script.
+
+### To Create a Debian package without installation
+
+```
+SIGpi package [PACKAGE]
+```
+The package option will clone the source code into a new directory under ~/SIG/source and build a Debian package (.deb) in the build directory within that cloned directory. It will then move the created Debian package to ~/SIG/SIGpi/debs. From that location you can install the Debian package. 
+
+```
+sudo dpkg -i <PACKAGE>
+```
+Know if the application is already installed, you need to purge it first. Reminder that you will not be able to remove or purge packages you have built using the SIGpi script.
 
 ## Advanced Topics
 
 ### Debian Packages
-To speed up installation, beginning in SIGpi 6.X we started building our own aarch64 and amd64 Debian packages for select software when the latest packages are not available from Ubuntu or Raspberry Pi OS.
+To speed up installation, beginning in SIGpi 6.X we started building our own aarch64 and amd64 Debian packages for when the latest packages are not available from Ubuntu or Raspberry Pi OS.
 
-We began with SDRangel for aarch64 (RPi) and slowly adding packages along the way. The debian packages we install can be found in **~/SIG/SIGpi/debs**. They are built to be SIGpi independent so as long as your particualr build has the dependencies installed, these packages should install normally with **sudo dpkg -i <package-name>**. 
+We began with SDRangel for aarch64 (RPi) and slowly adding packages along the way. The debian packages we install can be found in **~/SIG/SIGpi/debs**. They are built to be SIGpi independent so as long as your particualr build has the dependencies installed, these packages should install normally with **sudo dpkg -i <package-name>** on that system.
 
-### Building and/or Installing Packeges
-If our packages do not support your SDR device, you can install SDR drivers per your device's instructions and compile a new version. Using SDRangel as an example you would first purge SDRangel if already installed and then compile and install a new SDRangel build as follows:
-
-```
-SIGpi purge sdrangel
-SIGpi build sdrangel
-```
-
-For **build** what happens is SDRangel git repo is cloned into **~/SIG/source** then compiled into **~/SIG/source/<package>/build**. The debian package is created there using [checkinstall ](https://help.ubuntu.com/community/CheckInstall) and installed. A copy of the Debian package is then made available in **~/SIG/SIGpi/debs**. 
-
-If you just wanted to create a Debian package of SDRangel and not install it, the second command would instead be:
-
-```
-SIGpi package sdrangel
-```
-
-For **package** git repo is cloned into **~/SIG/source** then compiled into **~/SIG/source/<package>/build**. The debian package is created there using [checkinstall ](https://help.ubuntu.com/community/CheckInstall) copied to **~/SIG/SIGpi/debs**. 
-
-### Desktop Environments
+## Desktop Environments
 For the Raspberry Pi OS desktop environment, we have tried to curate the GUI and command line applications into menus and submenus. Where an application
 appears missing you should be able to run from the terminal windows as pi user. For Ubuntu 22.04 som apps have been added as favorites yet all will be available via the Applications icon on the lower left. Also for Ubuntu 22.04 desktop, the SIGIwiki and SIGpi icons will show red circled X on them. This is Ubuntu being secure with the desktop. Just right-click each icon and set them for **Allow Launching**
 
@@ -227,7 +171,6 @@ ax0     N0CALL-3      1200    255     4       APRS / Packet
 ```
 
 - Save and exit
-
 
 ## Packages
 
@@ -301,7 +244,6 @@ Other SIGINT tools
 
 For Raspberry Pi OS, most of the GUI applications you will find via the **SIGpi**,**Hamradio** or other menus. Many of the command line applications are accessible via the **SIGpi shell** menu. Each menu option opens up a terminal window for that application and invokes its included help info. If a command line tool does not appear in the SIGpi shell menu, not it is in located in /usr/local/bin and in PATH.
 For Ubuntu, all apps will be available via the Applications icon
-
 
 ## Package Notes
 
