@@ -177,13 +177,16 @@ ax0     N0CALL-3      1200    255     4       APRS / Packet
 Device Drivers
 * [bladeRF](https://github.com/Nuand/bladeRF)
 * [HackRF One](https://greatscottgadgets.com/hackrf/one/)
+* [Kerberos SDR](https://www.rtl-sdr.com/ksdr/)
 * [LimeSuite](https://github.com/myriadrf/LimeSuite) 
 * [PlutoSDR](https://wiki.analog.com/university/tools/pluto)
 * [RTL-SDR](https://www.rtl-sdr.com/about-rtl-sdr/) - RTL2832U & R820T2-Based
+* [RigExpert Fobos](https://rigexpert.com/products/programno-viznachene-radio-sdr/fobos-sdr/#)
 * [SDRPlay](https://www.sdrplay.com/products/)
 * [SoapySDR](https://github.com/pothosware/SoapySDR)
 * [SoapyRemote](https://github.com/pothosware/SoapyRemote)
 * SoapyBladeRF
+* SoapyFobosSDR
 * SoapyHackRF
 * SoapyPlutoSDR
 * SoapyRTLSDR
@@ -207,13 +210,9 @@ Libraries and Decoders
 
 SDR Applications
 * [Audacity](https://www.audacityteam.org/) - Audio Editor
-* [CubicSDR](https://cubicsdr.com/)
-* [CygnusRFI](https://github.com/0xCoto/CygnusRFI) - Radio Frequency Interference (RFI) analysis tool
-* [dump1090](https://github.com/antirez/dump1090) - Mode S decoder specifically designed for RTLSDR devices
 * [GNURadio](https://github.com/gnuradio/gnuradio)
 * [SDRangel](https://github.com/f4exb/sdrangel)
 * [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus)
-* [SigDigger](https://github.com/BatchDrake/SigDigger)
 * [rtl_433](https://github.com/merbanan/rtl_433)- Generic data receiver for UHF ISM Bands decoding popular sensors
 
 Amateur Radio Applications
@@ -237,9 +236,7 @@ Other SIGINT tools
 * [Kismet](https://www.kismetwireless.net/) - wireless reconnaissance and intrusion detection
 * [Multimon-NG](https://github.com/EliasOenal/multimon-ng) - decodes POCSAG, etc
 * [NRSC5](https://github.com/theori-io/nrsc5) - HD Radio decoder
-* [SPLAT](https://www.qsl.net/kd2bd/splat.html) - RF Signal Propagation, Loss, And Terrain analysis tool for 20 MHz to 20 GHz
-* [srsRAN](https://www.srsran.com/) beta
-* [Universal Radio Hacker](https://github.com/jopohl/urh)
+* [srsRAN-4G](https://www.srsran.com/)
 * [Wireshark](https://www.wireshark.org/) - Network Traffic Analyzer
 
 For Raspberry Pi OS, most of the GUI applications you will find via the **SIGpi**,**Hamradio** or other menus. Many of the command line applications are accessible via the **SIGpi shell** menu. Each menu option opens up a terminal window for that application and invokes its included help info. If a command line tool does not appear in the SIGpi shell menu, not it is in located in /usr/local/bin and in PATH.
@@ -247,22 +244,10 @@ For Ubuntu, all apps will be available via the Applications icon
 
 ## Package Notes
 
-### [CubicSDR](https://github.com/cjcliffe/CubicSDR)
-Cross-Platform Software-Defined Radio Application. Used with SoapySDR capable devices such as RTLSDR and HackRF. 
-The RPi OS repo package is installed which is the latest version 0.2.5.More information available from the [online documentation](https://cubicsdr.readthedocs.io/en/latest/) 
-
-### [CygnusRFI](https://github.com/0xCoto/CygnusRFI)
-CygnusRFI is an easy-to-use open-source Radio Frequency Interference (RFI) analysis tool, based on Python and GNU Radio Companion (GRC) that is conveniently applicable to any ground station/radio telescope working with a GRC-supported software-defined radio (SDR). In addition to data acquisition, CygnusRFI also carries out automated analysis of the recorded data, producing a series of averaged spectra covering a wide range of frequencies of interest. CygnusRFI is built for ground station operators, radio astronomers, amateur radio operators and anyone who wishes to get an idea of how "radio-quiet" their environment is, using inexpensive instruments like SDRs.
-
-Menu launches you into a terminal session in the CygnusRFI directory
-
 ### [DireWolf](https://github.com/wb2osz/direwolf)
 DireWolf needs to be running for APRS and Packet applications to have use the AX0 interface defined in the previou section. You will need to configure your callsign, the soundcard device to use, and whether using PTT or VOX in the **/usr/local/etc/direwolf/direwolf.conf** file. The conf file itself is well documented in how to configure else consult the [DireWolf online docs](https://github.com/wb2osz/direwolf/tree/master/doc).
 
 Because a number of factors go into a successful DireWolf setup with your transceiver, configuration discussion is deferred to the [official DireWolf documentation](https://github.com/wb2osz/direwolf/tree/master/doc).
-
-### [Dump1090](https://github.com/antirez/dump1090)
-During install you will be flashed with a message that **dump1090 can be started automatically via an init-script. Otherwise, the init-script does nothing; you must run dump1090 by hand.** Answer **no** when asked to **Start dump1090 automatically?** unless you are install the **SIGpi node** and that is your intent. Dump1090 runs a light HTTP server which could conflict with some SDR gui apps with APIs.
 
 ### [Flarq](http://www.w1hkj.com/FlarqHelpFiles/)
 Fast Light Automatic Repeat reQuest is a file transfer application that is based on the ARQ specification capable capable of transmitting and receiving frames of ARQ data via FLDIGI. Program data exchange between FLARQ and FLDIGI is accomplished using a localhost socket interface. The socket interface requires that one program act as the server and the other the client. FLARQ is a client program and FLDIGI is a server program. FLARQ will not execute unless FLDIGI is already running. See the [online documentation](http://www.w1hkj.com/FlarqHelpFiles/) for more info.
@@ -296,9 +281,6 @@ While we have built packages from source to make the install quicker, the instal
 
 ### Xastir
 Xastir is an application that provides geospatial mappng of APRS signals. It needs to configured to use the RF interface provided by DireWolf. You must start Direwolf in a separately terminal window before you start Xastir. Be sure to consult [Xastir online documentation](https://xastir.org/index.php/Main_Page) for more info.
-
-### [Wireshark](https://www.wireshark.org)
-When asked **Should non-superusers be able to capture packets?**, respond with the default **no**
 
 ### WSJT-X
 Since stable arm64 and amd64 packages are available from the WSJTX team, we opted to add WSJTX back in. Reminder, WSJT-X does not like being installed with JS8CALL given their common use of wsjtx-data package.
@@ -395,12 +377,12 @@ Available converters...
  -    U8 -> [F32, S16, S8]
 ```
 
-### HamLib 4.5.X
+### HamLib 4.6.X
 Features enabled in RPi4 build
 ```
 ----------------------------------------------------------------------
 
- Hamlib Version 4.5.4 configuration:
+ Hamlib Version 4.6.5 configuration:
 
  Prefix 	/usr/local
  Preprocessor	gcc -E 
