@@ -5,10 +5,13 @@
 SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with capabilities in the HF, VHF, UHF, and SHF spectrum. It includes a framework for simple installation and management of popular SIGINT applications and devices building/installing SIGINT tools on the following platforms:
 
 #### ARM64
-- **Raspberry Pi3/4 4GB RAM** or **Raspberry Pi 400** with 32GB microSD card running **Raspberry Pi OS "Bookworm" Full (64-bit)**
+- **Raspberry Pi3/4 4GB RAM** or **Raspberry Pi 400** with 32GB microSD card 
 
 #### AMD64
-- 4GB RAM and 32GB storage running **Ubuntu 22.04 LTS**
+- 4GB RAM and 32GB storage running 
+
+#### Operating System
+- **Ubuntu 22.04 LTS** on amd64 or arm64
 
 ## Release Notes
 * [over here](RELEASE_NOTES.md)
@@ -29,7 +32,7 @@ git clone https://github.com/joecupano/SIGpi.git
 cd SIGpi
 ```
 
-Run the following command from $HOME/SIG/SIGpi to install the framework and package management
+Run the following command from **$HOME/SIG/SIGpi** to install 
 
 ```
 ./SIGpi setup standard
@@ -37,22 +40,22 @@ Run the following command from $HOME/SIG/SIGpi to install the framework and pack
 
 ## Adding Devices
 
-Once started you will be given a menu of devices you can choose to install with RTLSDR and HackRF selected
-as default. Select the additional devices you woulk like to install and then click OK. For the next 15 to 20 minutes you will see messages scroll by as the SIGpi platform components are installed
+Once started you will be given a menu of devices you can choose to install with RTLSDR and HackRF selected as default. Select the additional devices you would like to install and then click **OK**. For the next 15 to 20 minutes you will see messages scroll by as the SIGpi platform components are installed
 
 After setup the system will reboot.
 
+Don't worry about missing a device. Post install you can add it using **SIGpi device install <DEVICE>**
+
 ## Adding Packages
 
-Once setup, you can list the inventory of packages SIGpi includes as well as those already installed
-with the following command (note that ./ is no longer required for thr SIGpi command after setup)
+Once setup, you can list the inventory of packages SIGpi includes as well as those already installed with the following
 
 ```
 SIGpi list library
 ```
 
-An asterisk in the INSTALLED column indicates that package is already installed while those without asterisks 
-have not been installed. For example, you will see SDRangel has not been installed. You can do so with the following command.
+Note that **./** is no longer required for the SIGpi command after setup. An **asterisk** in the INSTALLED column indicates that package is already installed while those without asterisks 
+have not been installed. For example, you will see **SDRangel** has not been installed. You can do so with the following
 
 ```
 SIGpi install sdrangel
@@ -70,8 +73,7 @@ SIGpi remove <package>
 SIGpi purge <package>
 ```
 
-Periodically new applications will be added to SIGpiand notifications sent to those watching the repo.
-To add applcations available for install into your SIGpi instance simple run run the following from within your /home/pi/SIG/SIGpi directory
+Periodically new applications will be added to SIGpiand notifications sent to those watching the repo. To add applcations available for install into your SIGpi instance simple run run the following from within your /home/pi/SIG/SIGpi directory
 
 ```
 git pull
@@ -82,7 +84,8 @@ You will see the new applications as available running the list library command
 ```
 SIGpi list library
 ```
-You can update packages in your existing SIGpi install. For example, Is there a  **SDRangel** update. If so install it:
+
+You can update packages in your existing SIGpi install. For example, if there is a  **SDRangel** update you can run
 
 ```
 SIGpi update sdrangel
@@ -94,7 +97,7 @@ SIGpi upgrade sdrangel
 
 ## Server-only Setup
 
-SIGpi includes a headless server option. From a fresh OS istall run the following command to create a server
+SIGpi includes a headless server option. From a fresh **Ubuntu 22.04 LTS server** install run the following
 
 ```
 ./SIGpi setup server
@@ -104,44 +107,85 @@ During setup you will have the option to run either **RTL-TCP, SDRangel Server, 
 
 ## Developers
 
-While SIGpi is focused on simplifying the installation and removal of applications, we've included the ability
-to download the source and build or createthe latest versions of some packages. Additionally, we've included the ability to build and create a Debian package without installing. 
+### Building applications
 
-### Build an Application
+While SIGpi is focused on simplifying the installation and removal of applications, we've included the ability to **build** from source post install.
 
-The build option will clone the source code into a new directory under **~/SIG/source**, build the application, and install it. Know that you will not be able to remove or purge packages you have built using the SIGpi script.
+If the application has been previously installed be sure to **purge** it first
 
 ```
-SIGpi build [PACKAGE]
+./SIGpi purge <PACKAGE>
 ```
 
-### Create a Debian package
+then run the following
 
-The package option will clone the source code into a new directory under **~/SIG/source** and build a Debian package (.deb) in the build directory within that cloned directory. It will then move the created Debian package to **~/SIG/SIGpi/debs**. 
+```
+./SIGpi build <PACKAGE>
+```
+
+The build option clones the source code into **~/SIG/source**, builds the application, and installs it. Know that you will not be able to use **remove** or **purge** for packages you have built using the SIGpi script.
+
+### Packaging Applications
+
+Additionally, we've included the ability to build and create a Debian package without installing.
 
 ```
 SIGpi package [PACKAGE]
 ```
 
-From that location you can install the Debian package. 
+The **package** option will clone the source code into **~/SIG/source**, builds the Debian package in the build directory within that cloned directory and then moves the created Debian package to **~/SIG/SIGpi/debs**. 
+
+```
+SIGpi package [PACKAGE]
+```
+
+From **~/SIG/SIGpi/debs** you can install the Debian package
 
 ```
 sudo dpkg -i <PACKAGE>
 ```
-Know if the application is already installed, you need to purge it first. Reminder that you will not be able to remove or purge packages you have built using the SIGpi script.
+ 
+Know if the application is already installed, you need to **purge** it first. You will not be able to **remove** or **purge** packages you have built or packaged using the SIGpi script. If you wish you could SCP it for use on some other **Ubuntu 22.04 LTS** platform.
 
-## Advanced Topics
+### Project Logic
 
-### Debian Packages
-To speed up installation, beginning in SIGpi 6.X we started building our own aarch64 and amd64 Debian packages for when the latest packages are not available from Ubuntu or Raspberry Pi OS.
+SIGpi heritage is a SIGINT platform for the Raspberry Pi. Best efforts were made to support the Raspberry Pi OS up through SIGpi 7.0. But to efficiently build for arm64 and amd64 platforms it becamse necessary to stanadardize on a consistent operating system experience **Ubuntu 22.04 LTS** was chosen. [DragonOS](https://cemaxecuter.com/) went down this route as well though is released as images. For whose who like to tinker with code, we kept SIGpi as a (hopefully) well-documented platform to support that end rather than go down an image installation route.
 
-We began with SDRangel for aarch64 (RPi) and slowly adding packages along the way. The debian packages we install can be found in **~/SIG/SIGpi/debs**. They are built to be SIGpi independent so as long as your particualr build has the dependencies installed, these packages should install normally with **sudo dpkg -i <package-name>** on your preferred system.
+### Setup Workflow
 
-## Desktop Environments
-For the Raspberry Pi OS desktop environment, we have tried to curate the GUI and command line applications into menus and submenus. Where an application appears missing you should be able to run from the terminal windows as pi user. For Ubuntu 22.04 som apps have been added as favorites yet all will be available via the Applications icon on the lower left. Also for Ubuntu 22.04 desktop, the SIGIwiki and SIGpi icons will show red circled X on them. This is Ubuntu being secure with the desktop. Just right-click each icon and set them for **Allow Launching**
+SIGpi is largely a set of bash scripts. When runnning **./SIGpi setup standard** from **~/SIG/SIGpi** you have the following flow
+
+'''
+SIGpi
+scripts/setup_core_standard 
+scripts/setup_devices
+scripts/setup_core_packages
+scripts/setup_core_desktop
+'''
+
+When runnning **./SIGpi setup server** from **~/SIG/SIGpi** you have the following flow
+
+'''
+SIGpi
+scripts/setup_core_server
+scripts/setup_devices
+scripts/setup_core_packages
+'''
+
+### Applications
+
+Setup only installs devices, tools, and utilities dependent by most SIGINT applications.
+Application installation is a personal choice and want avoid making any assumptions in what to install by default staying true for SIGpi being a platform. As for application choices for inclusion in SIGpi, we made best efforts in choosing the most useful tools available.
+
+With very few exceptions, every application is installed using a debian package stored for each hardware platform in **SIG/SIGpi/debs** It not only speeds installation but also easier to manage.
+Using the command line options for managing applications is throroughl tested. A Gtk based application manager is under development abd available as **SIGpi menu** but ill-advised in its use at this time.
+
+## Desktop Environment
+
+In previous SIGpi releases we tried to curate the GUI and command line applications into menus and submenus. For Ubuntu 22.04 all installed applications are available via the Applications icon on the lower left. The SIGIwiki and SIGpi icons will show red circled X on them. This is Ubuntu being secure with the desktop. Just right-click each icon and set them for **Allow Launching**
 
 ### Streaming Audio
-Perhaps you want to remotely connect to your SIGpi box and listen from a more comfortable location. VNC which is included will let you remotely see and touch but not hear audio. For audio we configure via **Preferences > PulseAudio Preferences** in the Network Access and Network Server tabs. In Network Access check the first box and in Network Server check the first four boxes.
+Perhaps you want to remotely connect to your SIGpi box and listen from a more comfortable location. VNC (which we do not include) can be installed and will let you remotely see and touch but not hear audio. For audio we configure via **Preferences > PulseAudio Preferences** in the Network Access and Network Server tabs. In Network Access check the first box and in Network Server check the first four boxes.
 
 ### APRS and Packet using a VHF/UHF Transceiver
 SDRangel and other SDR applications have the capability to decode APRS and Packet Radio signals and transmit at given TX capable supported and attached devices. If you have an Amateur Radio license and aspire to operate serious distance including satellites then you will need VHF/UHF transceiver capable of 5 watts for the latter interfacing to the transceiver through audio and radio control via Hamlib.
@@ -233,15 +277,11 @@ Satellite and Geo
 Other SIGINT tools
 * [bettercap](https://www.bettercap.org/) wireless signal reconnaissance
 * Chrony - NTP sync
-* [HASviolet](https://github.com/hudsonvalleydigitalnetwork/hasviolet/wiki/HASviolet) (RPi only) LoRa communications on 33cm band (902-928 MHz)
 * [Kismet](https://www.kismetwireless.net/) - wireless reconnaissance and intrusion detection
 * [Multimon-NG](https://github.com/EliasOenal/multimon-ng) - decodes POCSAG, etc
 * [NRSC5](https://github.com/theori-io/nrsc5) - HD Radio decoder
 * [srsRAN-4G](https://www.srsran.com/)
 * [Wireshark](https://www.wireshark.org/) - Network Traffic Analyzer
-
-For Raspberry Pi OS, most of the GUI applications you will find via the **SIGpi**,**Hamradio** or other menus. Many of the command line applications are accessible via the **SIGpi shell** menu. Each menu option opens up a terminal window for that application and invokes its included help info. If a command line tool does not appear in the SIGpi shell menu, not it is in located in /usr/local/bin and in PATH.
-For Ubuntu, all apps will be available via the Applications icon
 
 ## Package Notes
 
@@ -255,14 +295,6 @@ Fast Light Automatic Repeat reQuest is a file transfer application that is based
 
 ### [Fldigi](http://www.w1hkj.com/FldigiHelp/index.html)
 Fldigi is a modem program which supports many classic digital modes used by Amateur Radio operators today (CW, RTTY, MFSK, PSK31, and many others). It is used with a USB sound dongle as a simple two-way data modem connected to the microphone and headphone connections of an amateur radio SSB transceiver or an FM two way radio.
-
-The RPi OS repo package is installed which is version 4.1.18 for RPi and 4.1.20 for Ubuntu 22.04. More information available from the [online documentation](http://www.w1hkj.com/FldigiHelp/index.html) For advanced RPi OS users, a build script is included to download and compile
-the most recent version 4.1.20. Remove the old package then install new
-
-```
-SIGpi remove fldigi
-SIGpi install fldigi4120
-```
 
 ### [GNUradio ](https://github.com/gnuradio/gnuradio)
 For amd64, GNUradio 3.10.5 is installed from the GNUradio repo. For arm64, GNUradio 3.9.8 is compiled from source during installation.
@@ -285,133 +317,6 @@ Xastir is an application that provides geospatial mappng of APRS signals. It nee
 
 ### WSJT-X
 Since stable arm64 and amd64 packages are available from the WSJTX team, we opted to add WSJTX back in. Reminder, WSJT-X does not like being installed with JS8CALL given their common use of wsjtx-data package.
-
-### LimeSDR Suite
-Features enabled/disabled on RPi4 install
-```
--- ######################################################
--- ## LimeSuite enabled features
--- ######################################################
--- 
- * LimeSuiteHeaders, The lime suite headers
- * LimeSuiteLibrary, The lime suite library
- * ConnectionFX3, FX3 Connection support
- * ConnectionFTDI, FTDI Connection support
- * ConnectionXillybus, PCIE Xillybus Connection support
- * LimeSuiteGUI, GUI Application for LimeSuite
- * LimeSuiteExamples, LimeSuite library API examples
- * LimeRFE, LimeRFE support
- * LimeUtilCommand, Command line device discovery utility
- * LimeQuickTest, LimeSDR-QuickTest Utility
- * LimeSuiteDesktop, LimeSuite freedesktop integration
- * LimeSuiteOctave, LimeSuite Octave integration
-
--- ######################################################
--- ## LimeSuite disabled features
--- ######################################################
--- 
- * ConnectionEVB7COM, EVB+COM Connection support
- * ConnectionSTREAM_UNITE, STREAM+UNITE Connection support
- * ConnectionRemote, Remote Connection support for testing
- * ConnectionSPI, Rasp Pi 3 SPI Connection support10
- * SoapySDRLMS7, SoapySDR bindings for LMS7
- * LimeSuiteDocAPI, LMS API Doxygen documentation
-
--- Install prefix: /usr/local
--- Build timestamp: 2021-12-31
--- Lime Suite version: 20.10.0-g1480bfea
--- ABI/so version: 20.10-1
--- Configuring done
--- Generating done
--- Build files have been written to: /home/pi/SIG/source/LimeSuite/build-dir
-```
-
-### SoapySDR
-Features enabled/disabled on RPi4 install
-```
--- ######################################################
--- ## SoapySDR enabled features
--- ######################################################
--- 
- * Library, runtime library v0.8.1-g6f97389b
- * Apps, command line applications
- * Tests, library unit tests
- * Docs, doxygen documentation
- * Python, python bindings v2.7.18
- * Python3, python3 bindings
-
--- ######################################################
--- ## SoapySDR disabled features
--- ######################################################
--- 
-
--- SoapySDR version: v0.8.1-g6f97389b
--- ABI/so version: v0.8
--- Install prefix: /usr/local
--- Configuring done
--- Generating done
--- Build files have been written to: /home/pi/SIG/source/SoapySDR/build
-
-######################################################
-##     Soapy SDR -- the SDR abstraction library     ##
-######################################################
-
-Lib Version: v0.8.1-g6f97389b
-API Version: v0.8.0
-ABI Version: v0.8
-Install root: /usr/local
-Search path:  /usr/local/lib/SoapySDR/modules0.8 (missing)
-No modules found!
-Available factories... No factories found!
-Available converters...
- -  CF32 -> [CF32, CS16, CS8, CU16, CU8]
- -  CS16 -> [CF32, CS16, CS8, CU16, CU8]
- -  CS32 -> [CS32]
- -   CS8 -> [CF32, CS16, CS8, CU16, CU8]
- -  CU16 -> [CF32, CS16, CS8]
- -   CU8 -> [CF32, CS16, CS8]
- -   F32 -> [F32, S16, S8, U16, U8]
- -   S16 -> [F32, S16, S8, U16, U8]
- -   S32 -> [S32]
- -    S8 -> [F32, S16, S8, U16, U8]
- -   U16 -> [F32, S16, S8]
- -    U8 -> [F32, S16, S8]
-```
-
-### HamLib 4.6.X
-Features enabled in RPi4 build
-```
-----------------------------------------------------------------------
-
- Hamlib Version 4.6.5 configuration:
-
- Prefix 	/usr/local
- Preprocessor	gcc -E 
- C Compiler	gcc -g -O2 
- C++ Compiler	g++ -std=c++11 -g -O2
-
- Package features:
-    With C++ binding		    yes
-    With Perl binding		    no
-    With Python binding 	    no
-    With TCL binding		    no
-    With Lua binding		    no
-    With rigmem XML support	    no
-    With Readline support	    yes
-    With INDI support		    no
-
-    Enable HTML rig feature matrix  no
-    Enable WinRadio		    yes
-    Enable Parallel		    yes
-    Enable USRP 		    no
-    Enable USB backends 	    yes
-    Enable shared libs		    yes
-    Enable static libs		    yes
-
------------------------------------------------------------------------
-
-```
-
 
 ## What Else
 Yes, I know there are more apps installed. There is no short-cut and must defer you to the documentation on their respective sites
