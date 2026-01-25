@@ -9,7 +9,7 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with capabiliti
 - **Raspberry Pi3**  with 32GB microSD card (Server-build Only)
 
 #### AMD64
-- 4GB RAM and 32GB storage running 
+- **4GB RAM** and **32GB storage** minimum 
 
 #### Operating System
 - **Ubuntu 22.04 LTS** on **amd64** or **arm64**
@@ -181,7 +181,7 @@ Application installation is a personal choice and want avoid making any assumpti
 With very few exceptions, every application is installed using a debian package stored for each hardware platform in **SIG/SIGpi/debs** It not only speeds installation but also easier to manage.
 Using the command line options for managing applications is throroughl tested. A Gtk based application manager is under development abd available as **SIGpi menu** but ill-advised in its use at this time.
 
-## Desktop Environment
+### Desktop Environment
 
 In previous SIGpi releases we tried to curate the GUI and command line applications into menus and submenus. For Ubuntu 22.04 all installed applications are available via the Applications icon on the lower left. The SIGIwiki and SIGpi icons will show red circled X on them. This is Ubuntu being secure with the desktop. Just right-click each icon and set them for **Allow Launching**
 
