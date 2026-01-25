@@ -12,7 +12,7 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with capabiliti
 - 4GB RAM and 32GB storage running 
 
 #### Operating System
-- **Ubuntu 22.04 LTS** on amd64 or arm64
+- **Ubuntu 22.04 LTS** on **amd64** or **arm64**
 
 ## Release Notes
 * [over here](RELEASE_NOTES.md)
