@@ -218,7 +218,7 @@ ax0     N0CALL-3      1200    255     4       APRS / Packet
 
 - Save and exit
 
-## Packages
+## Package List
 
 Device Drivers
 * [bladeRF](https://github.com/Nuand/bladeRF)
@@ -284,7 +284,7 @@ Other SIGINT tools
 * [srsRAN-4G](https://www.srsran.com/)
 * [Wireshark](https://www.wireshark.org/) - Network Traffic Analyzer
 
-## Package Notes
+## Package Details
 
 ### [DireWolf](https://github.com/wb2osz/direwolf)
 DireWolf needs to be running for APRS and Packet applications to have use the AX0 interface defined in the previou section. You will need to configure your callsign, the soundcard device to use, and whether using PTT or VOX in the **/usr/local/etc/direwolf/direwolf.conf** file. The conf file itself is well documented in how to configure else consult the [DireWolf online docs](https://github.com/wb2osz/direwolf/tree/master/doc).
