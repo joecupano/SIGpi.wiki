@@ -5,7 +5,8 @@
 SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with capabilities in the HF, VHF, UHF, and SHF spectrum. It includes a framework for simple installation and management of popular SIGINT applications and devices building/installing SIGINT tools on the following platforms:
 
 #### ARM64
-- **Raspberry Pi3/4 4GB RAM** or **Raspberry Pi 400** with 32GB microSD card 
+- **Raspberry Pi4/5 4GB RAM** or **Raspberry Pi 400** with 32GB microSD card 
+- **Raspberry Pi3**  with 32GB microSD card (Server-build Only)
 
 #### AMD64
 - 4GB RAM and 32GB storage running 
