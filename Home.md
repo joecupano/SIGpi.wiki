@@ -319,6 +319,15 @@ Xastir is an application that provides geospatial mappng of APRS signals. It nee
 ### WSJT-X
 Since stable arm64 and amd64 packages are available from the WSJTX team, we opted to add WSJTX back in. Reminder, WSJT-X does not like being installed with JS8CALL given their common use of wsjtx-data package.
 
-## What Else
-Yes, I know there are more apps installed. There is no short-cut and must defer you to the documentation on their respective sites
+## To Do
+
+### Library Updates
+Since we are working with limited abstraction from local devices we are dependent on strict use of versions when it comes to libraries. While going with packages from the Ubuntu 22.04 LTS repository is always the safest bet, they are not always the most current release. Building and packaging newer applications version with the features you desire may require updating a library that is also used by other applications.
+
+An example of this is JS8CALL. It calls for a newer version of the boost libraries than what is available from the Ubuntu 22.04 repo. But boost is also used by a number of applications that changing the library version could break. JS8CALL also has other issues that prevent it from being installed where WSJT-X is already installed.
+
+### Categories
+In past installs on Raspberry Pi OS, you had had menus and categories for applications. This needs to be done for Ubuntu 22.04 installs
+
+
 
