@@ -5,16 +5,16 @@
 SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with capabilities in the HF, VHF, UHF, and SHF spectrum. It includes a framework for simple installation and management of popular SIGINT applications and devices building/installing SIGINT tools on the following platforms:
 
 **Full Install**
-- Ubuntu 22.04 LTS (64-bit) on Intel or Rasberry Pi 4/5
+- Ubuntu 22.04 LTS (64-bit) on Intel or Raspberry Pi 4/5
 - 4GB RAM, 32GB storage
 
 **Server Only**
-- Ubuntu 22.04 LTS (64-bit) on Intel or Rasberry Pi 3/4/5
+- Ubuntu 22.04 LTS (64-bit) on Intel or Raspberry Pi 3/4/5
 
 ## Setup
 
-- Login as pi or sudo user on supported platform
-- From your home directory, create a directory called SIG and switch into it
+- Login as **pi** or **sudo <USER>** on supported platform
+- From your home directory, create a directory called **SIG** and switch into it
 - Clone the SIGpi repo 
 - Change directory into SIGpi
 
@@ -35,7 +35,7 @@ Run the following command from **$HOME/SIG/SIGpi** to install
 
 ## Adding Devices
 
-Once started you will be given a menu of devices you can choose to install with RTLSDR and HackRF selected as default. Select the additional devices you would like to install and then click **OK**. For the next 15 to 20 minutes you will see messages scroll by as the SIGpi platform components are installed
+Once started you will be given a menu of devices you can choose to install with **RTLSDR** and **HackRF** selected for install by default. Select the additional devices you would like to install and then click **OK**. For the next 15 to 20 minutes you will see messages scroll by as the SIGpi platform components are installed
 
 After setup the system will reboot.
 
@@ -68,7 +68,7 @@ SIGpi remove <package>
 SIGpi purge <package>
 ```
 
-Periodically new applications will be added to SIGpiand notifications sent to those watching the repo. To add applcations available for install into your SIGpi instance simple run run the following from within your /home/pi/SIG/SIGpi directory
+Periodically new applications will be added to SIGpi and notifications sent to those watching the repo. To add applications available for install into your SIGpi instance simple run run the following from within your **~/SIG/SIGpi directory**
 
 ```
 git pull
@@ -92,7 +92,7 @@ SIGpi upgrade sdrangel
 
 ## Server-only Setup
 
-SIGpi includes a headless server option. From a fresh **Ubuntu 22.04 LTS server** install run the following
+SIGpi includes a headless server option. From a fresh **Ubuntu 22.04 LTS server** installation run the following
 
 ```
 ./SIGpi setup server
@@ -140,7 +140,7 @@ From **~/SIG/SIGpi/debs** you can install the Debian package
 sudo dpkg -i <PACKAGE>
 ```
  
-Know if the application is already installed, you need to **purge** it first. You will not be able to **remove** or **purge** packages you have built or packaged using the SIGpi script. If you wish you could SCP it for use on some other **Ubuntu 22.04 LTS** platform.
+Know if the application is already installed, you need to **purge** it first. You will not be able to **remove** or **purge** packages you have built or packaged using the SIGpi script. If you wish you could **SCP** the debian package to another **Ubuntu 22.04 LTS** platform for use there.
 
 ### Project Logic
 
@@ -173,7 +173,7 @@ Setup only installs devices, tools, and utilities dependent by most SIGINT appli
 Application installation is a personal choice and want avoid making any assumptions in what to install by default staying true for SIGpi being a platform. As for application choices for inclusion in SIGpi, we made best efforts in choosing the most useful tools available.
 
 With very few exceptions, every application is installed using a debian package stored for each hardware platform in **SIG/SIGpi/debs** It not only speeds installation but also easier to manage.
-Using the command line options for managing applications is throroughl tested. A Gtk based application manager is under development abd available as **SIGpi menu** but ill-advised in its use at this time.
+Using the command line options for managing applications is thoroughly tested. A Gtk based application manager is under development and available as **SIGpi menu** but ill-advised in its use at this time.
 
 ### Desktop Environment
 
@@ -183,9 +183,9 @@ In previous SIGpi releases we tried to curate the GUI and command line applicati
 Perhaps you want to remotely connect to your SIGpi box and listen from a more comfortable location. VNC (which we do not include) can be installed and will let you remotely see and touch but not hear audio. For audio we configure via **Preferences > PulseAudio Preferences** in the Network Access and Network Server tabs. In Network Access check the first box and in Network Server check the first four boxes.
 
 ### APRS and Packet using a VHF/UHF Transceiver
-SDRangel and other SDR applications have the capability to decode APRS and Packet Radio signals and transmit at given TX capable supported and attached devices. If you have an Amateur Radio license and aspire to operate serious distance including satellites then you will need VHF/UHF transceiver capable of 5 watts for the latter interfacing to the transceiver through audio and radio control via Hamlib.
+**SDRangel** and other SDR applications have the capability to decode **APRS** and **Packet Radio** signals and transmit at given TX capable supported and attached devices. If you have an Amateur Radio license and aspire to operate serious distance including satellites then you will need VHF/UHF transceiver capable of 5 watts for the latter interfacing to the transceiver through audio and radio control via **Hamlib**.
 
-In the past dedicated hardware known as TNCs (terminal node controllers) was used between a computer and transceiver. But the signals themselves are audio so TNCs were replaced with software and soundcards connected to the transceiver. For this build DireWolf is the software replacing the TNC and AX.25 software providing the data-link layer above it that provides sockets to it.
+In the past dedicated hardware known as TNCs (terminal node controllers) was used between a computer and transceiver. But the signals themselves are audio so TNCs were replaced with software and soundcards connected to the transceiver. For SIGpi, **DireWolf** is the software replacing the TNC and AX.25 software providing the data-link layer above it that provides sockets to it.
 
 If you are planning to operate APRS and Packet Radio with a transceiver then configuring DireWolf and AX.25 is necessary. Otherwise you can skip the subsections. 
 
@@ -196,7 +196,7 @@ If you intend to transmit, you will need to edit **axports** and change to your 
 sudo nano /etc/ax25/axports
 ```
 
-- Change **N0CALL** to your callsign followed by a hyphen and a number 1 to 15. (For Example  N0CALL-3)
+- Change **N0CALL** to your **callsign** followed by a hyphen and a number 1 to 15. (For Example  N0CALL-3)
 
 ```
 # /etc/ax25/axports
