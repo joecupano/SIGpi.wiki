@@ -8,15 +8,12 @@ SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with capabiliti
 - **Raspberry Pi4/5 4GB RAM** or **Raspberry Pi 400** with 32GB microSD card 
 - **Raspberry Pi3**  with 32GB microSD card (Server-build Only)
 
-#### AMD64
-- **4GB RAM** and **32GB storage** minimum 
+Full Install
+- Ubuntu 22.04 LTS (64-bit) on Intel or Rasberry Pi 4/5
+- 4GB RAM, 32GB storage
 
-#### Operating System
-- **Ubuntu 22.04 LTS** on **amd64** or **arm64**
-
-## Release Notes
-* [over here](RELEASE_NOTES.md)
-
+Server Only
+- Ubuntu 22.04 LTS (64-bit) on Intel or Rasberry Pi 3/4/5
 ## Setup
 
 - Login as pi or sudo user on supported platform
