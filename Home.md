@@ -5,11 +5,11 @@
 SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with capabilities in the HF, VHF, UHF, and SHF spectrum. It includes a framework for simple installation and management of popular SIGINT applications and devices building/installing SIGINT tools on the following platforms:
 
 **Full Install**
-- Ubuntu 22.04 LTS (64-bit) on Intel or Raspberry Pi 4/5
+- Ubuntu 24.04 LTS (64-bit) on Intel or Raspberry Pi 4/5
 - 4GB RAM, 32GB storage
 
 **Server Only**
-- Ubuntu 22.04 LTS (64-bit) on Intel or Raspberry Pi 3/4/5
+- Ubuntu 24.04 LTS (64-bit) on Intel or Raspberry Pi 3/4/5
 
 ## Setup
 
@@ -92,7 +92,7 @@ SIGpi upgrade sdrangel
 
 ## Server-only Setup
 
-SIGpi includes a headless server option. From a fresh **Ubuntu 22.04 LTS server** installation run the following
+SIGpi includes a headless server option. From a fresh **Ubuntu 24.04 LTS server** installation run the following
 
 ```
 ./SIGpi setup server
@@ -140,11 +140,11 @@ From **~/SIG/SIGpi/debs** you can install the Debian package
 sudo dpkg -i <PACKAGE>
 ```
  
-Know if the application is already installed, you need to **purge** it first. You will not be able to **remove** or **purge** packages you have built or packaged using the SIGpi script. If you wish you could **SCP** the debian package to another **Ubuntu 22.04 LTS** platform for use there.
+Know if the application is already installed, you need to **purge** it first. You will not be able to **remove** or **purge** packages you have built or packaged using the SIGpi script. If you wish you could **SCP** the debian package to another **Ubuntu 24.04 LTS** platform for use there.
 
 ### Project Logic
 
-SIGpi heritage is a SIGINT platform for the Raspberry Pi. Best efforts were made to support the Raspberry Pi OS up through SIGpi 7.0. But to efficiently build for arm64 and amd64 platforms it becamse necessary to stanadardize on a consistent operating system experience **Ubuntu 22.04 LTS** was chosen. [DragonOS](https://cemaxecuter.com/) went down this route as well though is released as images. For whose who like to tinker with code, we kept SIGpi as a (hopefully) well-documented platform to support that end rather than go down an image installation route.
+SIGpi heritage is a SIGINT platform for the Raspberry Pi. Through SIGpi 7.22, best efforts were made to support both Ubuntu and Raspberry Pi OS on aarch64. To simplify builds and testing across arm64 and amd64, SIGpi now standardizes on a single operating system: **Ubuntu 24.04 LTS**. Raspberry Pi OS is no longer supported — on Raspberry Pi hardware, install Ubuntu 24.04 LTS via Raspberry Pi Imager (Desktop for Pi 4/5 Full Install, Server for Pi 3/4/5 Server Only). [DragonOS](https://cemaxecuter.com/) went down a similar single-OS route as well, though it's released as images. For those who like to tinker with code, we keep SIGpi as a (hopefully) well-documented platform to support that end rather than go down an image installation route.
 
 ### Setup Workflow
 
@@ -177,7 +177,7 @@ Using the command line options for managing applications is thoroughly tested. A
 
 ### Desktop Environment
 
-In previous SIGpi releases we tried to curate the GUI and command line applications into menus and submenus. For Ubuntu 22.04 all installed applications are available via the Applications icon on the lower left. The SIGIwiki and SIGpi icons will show red circled X on them. This is Ubuntu being secure with the desktop. Just right-click each icon and set them for **Allow Launching**
+In previous SIGpi releases we tried to curate the GUI and command line applications into menus and submenus. For Ubuntu 24.04 all installed applications are available via the Applications icon on the lower left. The SIGIwiki and SIGpi icons will show red circled X on them. This is Ubuntu being secure with the desktop. Just right-click each icon and set them for **Allow Launching**
 
 ### Streaming Audio
 Perhaps you want to remotely connect to your SIGpi box and listen from a more comfortable location. VNC (which we do not include) can be installed and will let you remotely see and touch but not hear audio. For audio we configure via **Preferences > PulseAudio Preferences** in the Network Access and Network Server tabs. In Network Access check the first box and in Network Server check the first four boxes.
@@ -292,11 +292,11 @@ Fast Light Automatic Repeat reQuest is a file transfer application that is based
 Fldigi is a modem program which supports many classic digital modes used by Amateur Radio operators today (CW, RTTY, MFSK, PSK31, and many others). It is used with a USB sound dongle as a simple two-way data modem connected to the microphone and headphone connections of an amateur radio SSB transceiver or an FM two way radio.
 
 ### [GNUradio ](https://github.com/gnuradio/gnuradio)
-For amd64, GNUradio 3.10.5 is installed from the GNUradio repo. For arm64, GNUradio 3.9.8 is compiled from source during installation.
-Have yet to identify issues in building GNUradio 3.10.X for arm64. Consult the [online documentation](https://wiki.gnuradio.org/index.php/Main_Page) for usage details.
+For amd64, GNUradio 3.10.12 is installed from the GNUradio repo. For arm64, GNUradio 3.10.6.1 is compiled from source during installation.
+Consult the [online documentation](https://wiki.gnuradio.org/index.php/Main_Page) for usage details.
 
 ### [JS8CALL](http://js8call.com/)
-JS8Call is a derivative of the WSJT-X application, restructured and redesigned for message passing using a custom FT8 modulation called JS8. It is not supported by nor endorsed by the WSJT-X development group. Note that WSJT-X conflicts with JS8CALL given both use wsjtx-data package. It's installation will conflict with the WSJT-X application.
+JS8Call is a derivative of the WSJT-X application, restructured and redesigned for message passing using a custom FT8 modulation called JS8. It is not supported by nor endorsed by the WSJT-X development group.
 
 ### [LinPAC](http://linpac.sourceforge.net/overview.php)
 Packet radio terminal used for AX.25 commuications.
@@ -316,12 +316,9 @@ Since stable arm64 and amd64 packages are available from the WSJTX team, we opte
 ## To Do
 
 ### Library Updates
-Since we are working with limited abstraction from local devices we are dependent on strict use of versions when it comes to libraries. While going with packages from the Ubuntu 22.04 LTS repository is always the safest bet, they are not always the most current release. Building and packaging newer applications version with the features you desire may require updating a library that is also used by other applications.
+Since we are working with limited abstraction from local devices we are dependent on strict use of versions when it comes to libraries. While going with packages from the Ubuntu 24.04 LTS repository is always the safest bet, they are not always the most current release. Building and packaging newer applications version with the features you desire may require updating a library that is also used by other applications.
 
-An example of this is JS8CALL. It calls for a newer version of the boost libraries than what is available from the Ubuntu 22.04 repo. But boost is also used by a number of applications that changing the library version could break. JS8CALL also has other issues that prevent it from being installed where WSJT-X is already installed.
-
-### Categories
-In past installs on Raspberry Pi OS, you had had menus and categories for applications. This needs to be done for Ubuntu 22.04 installs
+An example of this is JS8CALL. It calls for a newer version of the boost libraries than what is available from the Ubuntu 24.04 repo. But boost is also used by a number of applications that changing the library version could break.
 
 
 

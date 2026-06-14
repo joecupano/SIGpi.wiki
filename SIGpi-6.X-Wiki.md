@@ -1,5 +1,9 @@
 # SIGpi 6.X
 
+> **Archived** — this page documents the older SIGpi 6.X release (Raspberry Pi OS
+> "Bullseye", `SIGpi_installer.sh`). It is no longer maintained or supported. For
+> current setup on Ubuntu 24.04 LTS, see [Home](Home).
+
 ## Introduction
 
 SIGpi is a "go-kit" for Signal Intelligence (SIGINT) enthusiasts with emphasis on capabilities in the VHF, UHF, and SHF spectrum. For completeness, HF spectrum related software is included for optional install. This (bash) shell script builds SIGINT tools on the following platforms:
